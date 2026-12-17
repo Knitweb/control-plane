@@ -20,6 +20,12 @@ GITHUB_WEBHOOK_SECRET='local-secret' CONTROL_PLANE_ADMIN_TOKEN='local-admin-toke
 
 The health endpoint is `GET /health`. Authenticated event inspection uses `Authorization: Bearer <CONTROL_PLANE_ADMIN_TOKEN>` at `GET /api/events`.
 
+After a deployment, `npm run smoke -- <base-url> [host-header]` checks that the running service rejects unauthenticated access. See `docs/deployment-hardening.md` for the deployment baseline: digest-pinned images, internal networks, and authentication and TLS for the data services.
+
+## Backlog mappings
+
+`mappings/` holds machine-readable maps of legacy backlogs to their current state. `mappings/numerai_signal-legacy.json` maps `febuz/numerai_signal` issues 1-18 (#12); `scripts/verify-backlog-mapping.sh` compares a mapping with the live GitHub issue states.
+
 ## Security baseline
 
 - GitHub webhook signatures are verified with HMAC-SHA256 and constant-time comparison.

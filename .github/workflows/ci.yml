@@ -19,4 +19,6 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm test
+      - name: Compose images are pinned by digest
+        run: git ls-files -z '*compose*.yml' '*compose*.yaml' | xargs -0 bash scripts/pin-image-digests.sh --check
 
