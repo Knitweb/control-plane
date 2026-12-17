@@ -58,7 +58,7 @@ for file in "$@"; do
           status=1
         fi
       else
-        digest="$(resolve "$name_tag")"
+        digest="$(resolve "$name_tag" 2>/dev/null || true)"
         if [[ ! "$digest" =~ $digest_re ]]; then
           echo "FAILED $where: could not resolve $name_tag" >&2
           status=1
