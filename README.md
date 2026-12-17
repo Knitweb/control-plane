@@ -6,6 +6,8 @@ Secure, event-driven control plane for the active febuz and Knitweb repository c
 
 GitHub webhook → HMAC verification → normalized `knitweb.control.event/v1` event → durable JSONL outbox → authenticated event query.
 
+Normalized GitHub events carry `repo#number`, actor, state, labels, the head commit SHA (pull requests and workflow runs) and Projects v2 item fields. `occurred_at` is the event's own time from the payload (`occurred_at_source: "payload"`); when GitHub sends no usable timestamp it is the receipt time, flagged `occurred_at_source: "receipt"`. `received_at` is always the receipt time.
+
 The service is intentionally read-only toward product repositories in v0.1. It does not execute shell commands, fetch arbitrary URLs, expose secrets, or mutate GitHub state.
 
 ## Run

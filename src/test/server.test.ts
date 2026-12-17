@@ -1,78 +1,24 @@
 import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
-import { createHmac } from 'node:crypto'
-import { mkdtemp, rm } from 'node:fs/promises'
-import { request, type Server } from 'node:http'
-import type { AddressInfo } from 'node:net'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { createControlPlaneServer } from '../app.js'
-import { JsonlOutbox } from '../outbox.js'
+import { testSecret as secret, TestServer, type Reply } from './harness.js'
 
-const secret = 'wiring-test-secret'
 const failureLimit = 3
-let server: Server
-let port: number
-let directory: string
-
-interface Reply {
-  status: number
-  headers: Record<string, string | string[] | undefined>
-  body: string
-}
+let harness: TestServer
 
 function send(method: string, path: string, headers: Record<string, string>, body = ''): Promise<Reply> {
-  return new Promise((resolve, reject) => {
-    const req = request(
-      { host: '127.0.0.1', port, method, path, headers: { host: 'localhost', ...headers }, agent: false },
-      (res) => {
-        const chunks: Buffer[] = []
-        res.on('data', (chunk: Buffer) => chunks.push(chunk))
-        res.on('end', () =>
-          resolve({ status: res.statusCode ?? 0, headers: res.headers, body: Buffer.concat(chunks).toString('utf8') }),
-        )
-      },
-    )
-    req.on('error', reject)
-    req.end(body)
-  })
+  return harness.send(method, path, headers, body)
 }
 
 function delivery(id: string, signWith = secret, extra: Record<string, string> = {}): Promise<Reply> {
-  const body = JSON.stringify({ action: 'opened', repository: { full_name: 'knitweb/example' } })
-  const signature = `sha256=${createHmac('sha256', signWith).update(body).digest('hex')}`
-  return send(
-    'POST',
-    '/webhooks/github',
-    {
-      'content-type': 'application/json',
-      'x-github-event': 'issues',
-      'x-github-delivery': id,
-      'x-hub-signature-256': signature,
-      ...extra,
-    },
-    body,
-  )
+  return harness.delivery(id, { secret: signWith, headers: extra })
 }
 
 before(async () => {
-  directory = await mkdtemp(join(tmpdir(), 'control-plane-test-'))
-  server = createControlPlaneServer({
-    webhookSecret: secret,
-    adminToken: 'admin-token',
-    outbox: new JsonlOutbox(join(directory, 'outbox.jsonl')),
-    trustedHosts: ['localhost:8787'],
-    trustedProxies: ['127.0.0.1'],
-    webhookFailureLimit: failureLimit,
-  })
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
-  port = (server.address() as AddressInfo).port
+  harness = await TestServer.start({ webhookFailureLimit: failureLimit })
 })
 
 after(async () => {
-  server.closeAllConnections()
-  await new Promise<void>((resolve) => server.close(() => resolve()))
-  await rm(directory, { recursive: true, force: true })
+  await harness.close()
 })
 
 test('failed signatures exhaust the per-source budget but signed deliveries still pass', async () => {
