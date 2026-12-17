@@ -7,6 +7,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
+    "smoke": "node dist/smoke.js",
     "test": "npm run build && node --test dist/test/*.test.js"
   },
   "engines": {

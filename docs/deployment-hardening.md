@@ -1,0 +1,116 @@
+# Deployment hardening baseline
+
+Baseline for any Compose or deployment file that runs the control plane or the Paperclip
+data services (Neo4j, Kafka, ZooKeeper, Redis) outside a single developer machine. It
+answers the acceptance criteria of #14.
+
+## Status
+
+- This repository holds no Compose file or deployment manifest yet. The Paperclip Compose
+  file named in #14 lives outside it and has not been promoted. The local remediation
+  reported in #14 (`custom-paperclip` commit `f6a93e8`) is in no reviewed repository and
+  could not be verified, so nothing here relies on it.
+- What is in place: an image pinning script with a CI gate, a deployment smoke check for
+  the control plane, and the requirements below. A Compose file promoted into this
+  repository must meet them before it is merged.
+
+## 1. Pinned images
+
+Every `image:` carries an explicit version tag and an immutable digest:
+
+```yaml
+image: neo4j:<version>@sha256:<digest>
+```
+
+```bash
+scripts/pin-image-digests.sh deploy/compose.yaml          # resolve and rewrite the pins
+scripts/pin-image-digests.sh --check deploy/compose.yaml  # fail on any unpinned image
+```
+
+The script resolves the tag's current multi-platform index digest with
+`docker buildx imagetools inspect`. It refuses `latest`, untagged and `${VAR}` image
+references. CI runs `--check` on every tracked `*compose*.yml` or `*compose*.yaml` file, so an
+unpinned image cannot be merged. Review the image before committing its pin, and re-pin
+on purpose: a new pin is a new review.
+
+## 2. Neo4j authentication
+
+- `NEO4J_AUTH` is never `none` and never the default `neo4j/neo4j`. Set it from a
+  secret: `NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD}`. The `:?` form
+  makes Compose refuse to start when the secret is missing.
+- Applications use their own non-admin database user. The `neo4j` admin password is
+  for operators only.
+
+## 3. Networks and ports
+
+- Data services join only an internal network (`internal: true`), which has no route
+  off the host. Only the service that must be reached from outside joins an edge
+  network.
+- The base Compose file publishes no data-service ports. Local development ports live in
+  a separate override file and bind to loopback only (`127.0.0.1:7687:7687`), never
+  `0.0.0.0`.
+- The control plane stays bound to `127.0.0.1` until it sits behind an authenticated TLS
+  edge (see `SECURITY.md`).
+
+Template (placeholder tags, not a deployable file):
+
+```yaml
+services:
+  neo4j:
+    image: neo4j:<version>@sha256:<digest>
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD}
+    networks: [data]
+  redis:
+    image: redis:<version>@sha256:<digest>
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]  # ACL file, see section 4
+    networks: [data]
+  app:
+    networks: [data, edge]
+networks:
+  data:
+    internal: true
+  edge: {}
+```
+
+## 4. Kafka, ZooKeeper and Redis authentication and TLS
+
+A link needs TLS as soon as it leaves one host's internal Compose network. Authentication
+is required on every link, also on the internal network.
+
+| Service | Authentication | TLS |
+|---|---|---|
+| Kafka | SASL/SCRAM-SHA-512 on every listener, inter-broker included. No `PLAINTEXT` listener. ACLs on, with `allow.everyone.if.no.acl.found=false` and an explicit `super.users`. One SCRAM user per client. | `SASL_SSL` for any listener reached from another host. `SASL_PLAINTEXT` only on the internal network of a single host. |
+| ZooKeeper | Prefer KRaft and remove ZooKeeper; Apache Kafka 4.0 dropped ZooKeeper support. If it stays: SASL client auth enforced (`enforce.auth.enabled=true`, `enforce.auth.schemes=sasl`), `zookeeper.set.acl=true` on the brokers, and port 2181 never published. | `secureClientPort` with `ssl.clientAuth=need`, and `zookeeper.ssl.client.enable=true` on the brokers, for any link between hosts. |
+| Redis | An ACL file with `user default off` and one user per application, limited to the commands and key patterns it needs (no `FLUSHALL`, `CONFIG`, `DEBUG`). `requirepass` alone is the minimum for local use only. `protected-mode yes`. | For links between hosts: `tls-port` with `port 0`, so there is no plaintext port, and `tls-auth-clients yes`. |
+
+Credentials come from runtime secret storage (Compose secrets or the deployment's secret
+store). They never go in Compose files, `.env` files committed to Git, images or issues.
+
+## 5. Smoke check: unauthenticated access is rejected
+
+Control plane, after every deployment:
+
+```bash
+npm ci && npm run build
+npm run smoke -- https://<control-plane-edge> [<trusted-host-header>]
+```
+
+It first requires `GET /health` to return 200, so a wrong URL or an untrusted `Host`
+cannot pass as a rejection. It then requires 401 for `/api/events` with no bearer and
+with a wrong one, and 401 (or 429 once rate-limited) for a webhook with no signature or a
+wrong one. It exits non-zero on any failure. `src/test/smoke.test.ts` runs it in CI against
+a live server, against an open server it must fail on, and with an untrusted `Host`.
+
+Data services, from inside the internal network (`docker compose exec <service> ...`);
+each command must fail:
+
+| Service | Command without credentials | Expected |
+|---|---|---|
+| Neo4j | `curl -s -o /dev/null -w '%{http_code}' -X POST http://neo4j:7474/db/neo4j/tx/commit -H 'Content-Type: application/json' -d '{"statements":[]}'` | `401` |
+| Redis | `redis-cli -h redis PING` | `NOAUTH` error |
+| Kafka | `kafka-topics --bootstrap-server kafka:9092 --list` without `--command-config` | fails: disconnected or authentication error, no topic list |
+| ZooKeeper (if kept) | `zookeeper-shell zookeeper:2181 ls /` | authentication failure |
+
+Once the Paperclip Compose file is promoted here, these checks belong in a script next to
+it, run against the started stack in CI.

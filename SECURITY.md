@@ -14,6 +14,7 @@
 - Keep the outbox outside the repository and restrict it to owner read/write permissions.
 - Treat all webhook payloads and adapter responses as untrusted data.
 - Do not add arbitrary outbound URL fetching or shell execution to adapters.
+- Deployments follow `docs/deployment-hardening.md`: digest-pinned images (enforced in CI for tracked Compose files), data services on internal networks, and no unauthenticated data-service access. `npm run smoke` proves that a deployed control plane rejects unauthenticated requests.
 
 ## Security backlog
 
@@ -23,3 +24,4 @@
 - Add schema validation for each adapter payload and reject unknown high-risk fields.
 - Add dependency scanning, secret scanning, CodeQL, and signed release provenance in CI.
 - Add authorization tests for every future state-changing endpoint.
+- Promote the Paperclip Compose file into a reviewed deployment configuration that meets `docs/deployment-hardening.md`, with pinned digests and a data-service smoke check run in CI (#14).

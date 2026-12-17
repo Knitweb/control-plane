@@ -1,0 +1,218 @@
+{
+  "schema": "knitweb.control.backlog-mapping/v1",
+  "control_plane_issue": "Knitweb/control-plane#12",
+  "legacy_repository": "febuz/numerai_signal",
+  "current_pipeline": "febuz/numerai-crypto-signals",
+  "generated_at": "2026-12-17T18:51:00Z",
+  "source": "GitHub issue state, state_reason and comments read with gh on generated_at; disposition is the word used in the issue's own triage comment.",
+  "triage_reference": "Knitweb/docs backlog-cleanup-2026-07-22.md, Phase 0",
+  "categories": {
+    "superseded": "Covered by a component of the current pipeline.",
+    "stale": "The premise no longer holds; nothing left to do.",
+    "duplicate": "Subsumed by another backlog that was already worked through.",
+    "rejected": "Investigated; the evidence was negative or the search space is exhausted.",
+    "active": "Open gap with no superseding work found; stays open."
+  },
+  "live_submission_path": {
+    "repository": "febuz/numerai-crypto-signals",
+    "legacy_repository_submits": false,
+    "evidence": "febuz/numerai_signal has one workflow (.github/workflows/python-package.yml), triggered only on push and pull_request to main: no schedule trigger, no secrets, no submission step; the repository has 0 recorded workflow runs."
+  },
+  "issues": [
+    {
+      "number": 1,
+      "title": "P0: Establish official Signals top-10 scoreboard truth",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "superseded",
+      "category": "superseded",
+      "current_implementation": "round dashboard, built by the daily probe",
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/1#issuecomment-5052001257"]
+    },
+    {
+      "number": 2,
+      "title": "P0: Resolve rounds 1292/1293 feedback before claiming lift",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "obsolete",
+      "category": "stale",
+      "current_implementation": "competition feedback loop; the rounds named in the issue have long resolved",
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/2#issuecomment-5052001485"]
+    },
+    {
+      "number": 3,
+      "title": "P0: Exact-candidate OOS gate for top ranked live files",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "superseded",
+      "category": "superseded",
+      "current_implementation": "promotion gate (NW t >= 2, p <= 0.05, era stability) before production_candidate",
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/3#issuecomment-5052001730"]
+    },
+    {
+      "number": 4,
+      "title": "P0: 1% RMSE lift sprint for equity subset",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "exhausted",
+      "category": "rejected",
+      "current_implementation": "production recipe (recency training, LGB/XGB blend, orthogonal slots); feature search for further lift exhausted",
+      "evidence": [
+        "https://github.com/febuz/numerai_signal/issues/4#issuecomment-4757633491",
+        "https://github.com/febuz/numerai_signal/issues/4#issuecomment-4757639677",
+        "https://github.com/febuz/numerai_signal/issues/4#issuecomment-4757647212",
+        "https://github.com/febuz/numerai_signal/issues/4#issuecomment-5052001937"
+      ],
+      "note": "The 1% screen passed on a 160-ticker subset but was refuted on broader universes and was not seed-stable. Closed on internal research evidence, not on official round feedback."
+    },
+    {
+      "number": 5,
+      "title": "P1: Equity peer-correlation and inverse-correlation feature family",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "subsumed",
+      "category": "duplicate",
+      "current_implementation": "covered by the tested and exhausted feature-formulation backlog (17 of 17)",
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/5#issuecomment-5052002154"]
+    },
+    {
+      "number": 6,
+      "title": "P1: Sector-specialized champion ensemble",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "substantially covered",
+      "category": "superseded",
+      "current_implementation": "orthogonal-slot ensemble with specialised slots in production",
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/6#issuecomment-5052002354"]
+    },
+    {
+      "number": 7,
+      "title": "P1: Signals neutralization and originality optimizer",
+      "state": "open",
+      "state_reason": null,
+      "disposition": "real gap",
+      "category": "active",
+      "current_implementation": null,
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/7#issuecomment-5052012379"]
+    },
+    {
+      "number": 8,
+      "title": "P1: Data freshness and universe completeness gate",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "superseded",
+      "category": "superseded",
+      "current_implementation": "pre-deadline news and price ingestion with a staleness alert, plus the deadline-safe champion inference flow",
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/8#issuecomment-5052002577"],
+      "note": "The freshness infrastructure stands; fresh-price features as a model input were rejected in CPCV."
+    },
+    {
+      "number": 9,
+      "title": "P1: Signals live submission allocator",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "superseded",
+      "category": "superseded",
+      "current_implementation": "deadline-safe flow (deadline_submit.sh champion inference; promotion only via champion_promote.py)",
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/9#issuecomment-5052002777"]
+    },
+    {
+      "number": 10,
+      "title": "P2: Signals dashboard top-10 gap panel",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "substantially covered",
+      "category": "superseded",
+      "current_implementation": "round dashboard top-10 gap tracking",
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/10#issuecomment-5052002982"]
+    },
+    {
+      "number": 11,
+      "title": "P0: Daily top-10 control loop",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "superseded",
+      "category": "superseded",
+      "current_implementation": "daily probe cron (daily_probe.sh)",
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/11#issuecomment-5052003269"]
+    },
+    {
+      "number": 12,
+      "title": "P0: Regime classifier for volatile/stable and stationary/non-stationary Signals markets",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "investigated-and-rejected",
+      "category": "rejected",
+      "current_implementation": null,
+      "evidence": [
+        "https://github.com/febuz/numerai_signal/issues/12#issuecomment-4757432800",
+        "https://github.com/febuz/numerai_signal/issues/12#issuecomment-5052003570"
+      ],
+      "note": "Four regime angles tested; era-level gains did not hold at spell level."
+    },
+    {
+      "number": 13,
+      "title": "P0: Tech-vs-mining sector specialist with Knitweb/LightRAG knowledge graph",
+      "state": "open",
+      "state_reason": null,
+      "disposition": "real gap",
+      "category": "active",
+      "current_implementation": null,
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/13#issuecomment-5052012515"]
+    },
+    {
+      "number": 14,
+      "title": "P1: Momentum, mean-reversion, trend, and financial-magnitude feature pack",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "subsumed",
+      "category": "duplicate",
+      "current_implementation": "covered by the tested and exhausted feature-formulation backlog (17 of 17)",
+      "evidence": [
+        "https://github.com/febuz/numerai_signal/issues/14#issuecomment-4757432766",
+        "https://github.com/febuz/numerai_signal/issues/14#issuecomment-5052003836"
+      ],
+      "note": "The June proof pass also found these temporal features degraded RMSE and era correlation."
+    },
+    {
+      "number": 15,
+      "title": "P1: Arrow XGBoost plus PyCaret and AutoGluon benchmark matrix",
+      "state": "open",
+      "state_reason": null,
+      "disposition": "real gap",
+      "category": "active",
+      "current_implementation": null,
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/15#issuecomment-5052012628"]
+    },
+    {
+      "number": 16,
+      "title": "P1: Expectation model and classifier for best Signals model selection",
+      "state": "open",
+      "state_reason": null,
+      "disposition": "real gap",
+      "category": "active",
+      "current_implementation": null,
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/16#issuecomment-5052012752"]
+    },
+    {
+      "number": 17,
+      "title": "P1: Alpha factor library and leakage-safe risk controls for Signals",
+      "state": "open",
+      "state_reason": null,
+      "disposition": "real gap",
+      "category": "active",
+      "current_implementation": null,
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/17#issuecomment-5052012877"]
+    },
+    {
+      "number": 18,
+      "title": "P2: Experiment manifest and hardware/software stack tracking",
+      "state": "closed",
+      "state_reason": "completed",
+      "disposition": "superseded",
+      "category": "superseded",
+      "current_implementation": "MLflow tracking with commit, dataset, parameters and hardware per run",
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/18#issuecomment-5052004092"]
+    }
+  ]
+}
