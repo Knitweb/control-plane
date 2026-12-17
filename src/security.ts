@@ -106,8 +106,13 @@ export function parseRateLimit(
   return fallback
 }
 
-export function isValidGithubDelivery(value: string | undefined): boolean {
+export function isValidGithubDelivery(value: string | undefined): value is string {
   return value !== undefined && /^[a-zA-Z0-9][a-zA-Z0-9-]{0,99}$/.test(value)
+}
+
+/** GitHub event names are short snake_case words such as `issues` or `projects_v2_item`. */
+export function isValidGithubEventName(value: string | undefined): value is string {
+  return value !== undefined && /^[a-z][a-z0-9_]{0,63}$/.test(value)
 }
 
 export class FixedWindowRateLimiter {

@@ -4,6 +4,7 @@ import {
   FixedWindowRateLimiter,
   isTrustedHost,
   isValidGithubDelivery,
+  isValidGithubEventName,
   maxBodyBytes,
   rateLimitSource,
   readBearerToken,
@@ -136,6 +137,7 @@ export function createControlPlaneServer(config: ControlPlaneConfig): Server {
           send(response, 415, { error: 'application/json required' })
           return
         }
+        const receivedAt = new Date()
         let payload: unknown
         try {
           payload = JSON.parse(body.toString('utf8'))
@@ -143,18 +145,28 @@ export function createControlPlaneServer(config: ControlPlaneConfig): Server {
           send(response, 400, { error: 'invalid JSON' })
           return
         }
+        if (typeof payload !== 'object' || payload === null || Array.isArray(payload)) {
+          send(response, 400, { error: 'JSON object required' })
+          return
+        }
+        const eventName = headerValue(request.headers['x-github-event'])
+        if (!isValidGithubEventName(eventName)) {
+          send(response, 400, { error: 'valid GitHub event name required' })
+          return
+        }
         const deliveryId = headerValue(request.headers['x-github-delivery'])
         if (!isValidGithubDelivery(deliveryId)) {
           send(response, 400, { error: 'valid GitHub delivery id required' })
           return
         }
-        const event = normalizeGithubWebhook(
-          headerValue(request.headers['x-github-event']),
-          deliveryId,
-          payload,
-        )
-        const accepted = await outbox.append(event)
-        send(response, accepted ? 202 : 200, { accepted, event_id: event.id })
+        const event = normalizeGithubWebhook(eventName, deliveryId, payload, receivedAt)
+        const result = await outbox.append(event)
+        send(response, result.accepted ? 202 : 200, {
+          accepted: result.accepted,
+          status: result.accepted ? 'accepted' : 'duplicate',
+          event_id: result.event_id,
+          replay_count: result.replay_count,
+        })
         return
       }
 
