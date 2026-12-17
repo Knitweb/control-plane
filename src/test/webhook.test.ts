@@ -129,6 +129,8 @@ test('project item events carry the project, item and changed field values', () 
   )
   assert.equal(event.type, 'github.project_item.updated')
   assert.equal(event.subject.id, 'project/PVT_project/item/PVTI_item')
+  assert.deepEqual(event.source, { system: 'github' })
+  assert.deepEqual(event.provenance, [{ uri: 'https://github.com/orgs/knitweb/projects/1' }])
   assert.equal(event.occurred_at, '2026-12-17T08:00:00.000Z')
   assert.deepEqual(event.payload.project_item, {
     owner: 'knitweb',
@@ -152,6 +154,7 @@ test('project item events carry the project, item and changed field values', () 
     receivedAt,
   )
   assert.equal(cleared.payload.project_item?.archived, true)
+  assert.equal(cleared.provenance[0]?.uri, 'https://github.com/')
   assert.deepEqual(cleared.payload.project_item?.field, { type: 'number', from: 3, to: null })
 })
 

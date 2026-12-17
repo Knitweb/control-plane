@@ -114,7 +114,8 @@ export function normalizeGithubWebhook(
   receivedAt: Date = new Date(),
 ): ControlEvent<GithubEventPayload> {
   const body = record(payload) ?? {}
-  const repository = stringValue(record(body.repository)?.full_name) ?? 'unknown/unknown'
+  const repositoryName = stringValue(record(body.repository)?.full_name)
+  const repository = repositoryName ?? 'unknown/unknown'
   const action = stringValue(body.action) ?? 'unknown'
   const name = eventName ?? 'unknown'
   const type: EventType =
@@ -167,7 +168,15 @@ export function normalizeGithubWebhook(
   const occurred =
     timestamp(issue?.updated_at) ?? timestamp(pull?.updated_at) ?? timestamp(run?.updated_at) ?? timestamp(item?.updated_at)
 
-  const provenance: ProvenanceRef = { uri: `https://github.com/${repository}`, ...optional('sha', sha) }
+  // Project items are owned by an organization, not a repository; link the project instead.
+  const projectOnly = projectItem !== undefined && repositoryName === undefined
+  const projectUri = projectItem?.owner
+    ? `https://github.com/orgs/${projectItem.owner}${projectItem.project_number ? `/projects/${projectItem.project_number}` : ''}`
+    : 'https://github.com/'
+  const provenance: ProvenanceRef = {
+    uri: projectOnly ? projectUri : `https://github.com/${repository}`,
+    ...optional('sha', sha),
+  }
   const event: ControlEvent<GithubEventPayload> = {
     schema: 'knitweb.control.event/v1',
     id: randomUUID(),
@@ -175,7 +184,7 @@ export function normalizeGithubWebhook(
     occurred_at: occurred ?? received,
     occurred_at_source: occurred ? 'payload' : 'receipt',
     received_at: received,
-    source: { system: 'github', repository, ...optional('ref', ref) },
+    source: { system: 'github', ...(projectOnly ? {} : { repository }), ...optional('ref', ref) },
     subject: { kind: name, id: subjectId },
     payload: {
       action,
