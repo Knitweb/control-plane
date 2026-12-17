@@ -3,7 +3,10 @@
 ## Current controls
 
 - Verify every GitHub webhook using `X-Hub-Signature-256` before parsing or storing it.
-- Require an allowlisted `Host`, a bounded delivery identifier, and a per-source webhook rate limit.
+- Require an allowlisted `Host` (ports are ignored on both the header and the allowlist entries) and a bounded delivery identifier.
+- Rate-limit only unauthenticated webhook traffic: requests that fail signature verification or are rejected before authentication (oversized bodies) count against a per-source budget of `CONTROL_PLANE_WEBHOOK_RATE_LIMIT` per minute and receive `429` once it is spent. Correctly signed deliveries are never rate-limited, so junk traffic cannot make the service drop a GitHub delivery.
+- The per-source key is the socket peer address. Only when that peer is listed in `CONTROL_PLANE_TRUSTED_PROXIES` is `X-Forwarded-For` used, taking the nearest hop that is not itself a trusted proxy; client-supplied hops further left are ignored. Behind the TLS edge, list the edge's address there, or every request shares the edge's budget.
+- An invalid `CONTROL_PLANE_WEBHOOK_RATE_LIMIT` falls back to the default (60) with a startup warning instead of disabling the limit.
 - Keep webhook secrets and admin tokens in runtime secret storage, never in GitHub Issues, logs, or source files.
 - Keep the service bound to localhost until it is placed behind an authenticated TLS edge.
 - Keep the outbox outside the repository and restrict it to owner read/write permissions.
