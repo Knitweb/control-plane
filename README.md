@@ -26,7 +26,7 @@ After a deployment, `npm run smoke -- <base-url> [host-header]` checks that the 
 
 ## Backlog mappings
 
-`mappings/` holds machine-readable maps of legacy backlogs to their current state. `mappings/numerai_signal-legacy.json` maps `febuz/numerai_signal` issues 1-18 (#12); `scripts/verify-backlog-mapping.sh` compares a mapping with the live GitHub issue states.
+`mappings/` holds machine-readable maps of legacy backlogs to their current state. `mappings/numerai_signal-legacy.json` maps `febuz/numerai_signal` issues 1-18 (#12); `scripts/verify-backlog-mapping.sh` compares a mapping with the live GitHub issue states. `docs/NUMERAI_LEGACY_MAPPING.md` is the human-readable summary (counts per category, live-submission-path confirmation, and the tracking issue opened for each genuine active gap).
 
 ## Backlog and dependency views
 

@@ -4,8 +4,10 @@
   "legacy_repository": "febuz/numerai_signal",
   "current_pipeline": "febuz/numerai-crypto-signals",
   "generated_at": "2026-12-17T18:51:00Z",
+  "updated_at": "2026-12-18T00:00:00Z",
   "source": "GitHub issue state, state_reason and comments read with gh on generated_at; disposition is the word used in the issue's own triage comment.",
   "triage_reference": "Knitweb/docs backlog-cleanup-2026-07-22.md, Phase 0",
+  "update_note": "2026-12-18: added tracking_issue to each category:active entry, opened in the current pipeline repo as provenance-linked gap reports. No category, evidence or current_implementation value changed from the 2026-12-17 mapping.",
   "categories": {
     "superseded": "Covered by a component of the current pipeline.",
     "stale": "The premise no longer holds; nothing left to do.",
@@ -93,7 +95,8 @@
       "disposition": "real gap",
       "category": "active",
       "current_implementation": null,
-      "evidence": ["https://github.com/febuz/numerai_signal/issues/7#issuecomment-5052012379"]
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/7#issuecomment-5052012379"],
+      "tracking_issue": "https://github.com/febuz/numerai-crypto-signals/issues/16"
     },
     {
       "number": 8,
@@ -158,7 +161,8 @@
       "disposition": "real gap",
       "category": "active",
       "current_implementation": null,
-      "evidence": ["https://github.com/febuz/numerai_signal/issues/13#issuecomment-5052012515"]
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/13#issuecomment-5052012515"],
+      "tracking_issue": "https://github.com/febuz/numerai-crypto-signals/issues/17"
     },
     {
       "number": 14,
@@ -182,7 +186,8 @@
       "disposition": "real gap",
       "category": "active",
       "current_implementation": null,
-      "evidence": ["https://github.com/febuz/numerai_signal/issues/15#issuecomment-5052012628"]
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/15#issuecomment-5052012628"],
+      "tracking_issue": "https://github.com/febuz/numerai-crypto-signals/issues/18"
     },
     {
       "number": 16,
@@ -192,7 +197,8 @@
       "disposition": "real gap",
       "category": "active",
       "current_implementation": null,
-      "evidence": ["https://github.com/febuz/numerai_signal/issues/16#issuecomment-5052012752"]
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/16#issuecomment-5052012752"],
+      "tracking_issue": "https://github.com/febuz/numerai-crypto-signals/issues/19"
     },
     {
       "number": 17,
@@ -202,7 +208,8 @@
       "disposition": "real gap",
       "category": "active",
       "current_implementation": null,
-      "evidence": ["https://github.com/febuz/numerai_signal/issues/17#issuecomment-5052012877"]
+      "evidence": ["https://github.com/febuz/numerai_signal/issues/17#issuecomment-5052012877"],
+      "tracking_issue": "https://github.com/febuz/numerai-crypto-signals/issues/20"
     },
     {
       "number": 18,
