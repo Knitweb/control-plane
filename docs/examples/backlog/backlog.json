@@ -1,0 +1,852 @@
+{
+  "schema": "knitweb.control.backlog/v1",
+  "generated_at": "2026-01-15T12:00:00.000Z",
+  "scope": {
+    "owners": [
+      "example-org"
+    ],
+    "repos": [
+      "example-user/tools"
+    ]
+  },
+  "totals": {
+    "items": 13,
+    "issues": 7,
+    "pull_requests": 6,
+    "repositories": 3,
+    "edges": 12,
+    "cross_repo_edges": 5,
+    "now": 1,
+    "blocked": 4,
+    "waiting_for_evidence": 2,
+    "security": 3,
+    "ready_for_release": 2,
+    "items_with_gaps": 4
+  },
+  "items": [
+    {
+      "key": "example-org/api#1",
+      "repo": "example-org/api",
+      "number": 1,
+      "kind": "issue",
+      "title": "P0: Rotate signing keys for the release pipeline",
+      "url": "https://github.com/example-org/api/issues/1",
+      "owners": [
+        "alice"
+      ],
+      "priority": "P0",
+      "labels": [
+        "area:security",
+        "evidence:required",
+        "kind:security",
+        "priority:P0"
+      ],
+      "status": "in_progress",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 2,
+        "checked": 1
+      },
+      "evidence": {
+        "required": true,
+        "supplied_by": [
+          "example-org/web#6"
+        ],
+        "linked_pull_requests": [
+          "example-org/web#6"
+        ]
+      },
+      "gaps": [],
+      "created_at": "2026-01-01T09:00:00Z",
+      "updated_at": "2026-01-02T17:30:00Z"
+    },
+    {
+      "key": "example-org/api#2",
+      "repo": "example-org/api",
+      "number": 2,
+      "kind": "issue",
+      "title": "P1: Idempotent payment retries",
+      "url": "https://github.com/example-org/api/issues/2",
+      "owners": [
+        "bob"
+      ],
+      "priority": "P1",
+      "labels": [
+        "area:payments",
+        "epic:checkout",
+        "priority:P1"
+      ],
+      "status": "blocked",
+      "dependencies": [
+        {
+          "type": "depends_on",
+          "to": "example-org/api#1",
+          "target": "open"
+        },
+        {
+          "type": "depends_on",
+          "to": "example-org/web#5",
+          "target": "closed_or_missing"
+        }
+      ],
+      "blocked_by": [
+        "example-org/api#1"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 1,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": [
+          "example-org/api#7"
+        ]
+      },
+      "gaps": [],
+      "created_at": "2026-01-02T09:00:00Z",
+      "updated_at": "2026-01-03T17:30:00Z"
+    },
+    {
+      "key": "example-org/api#3",
+      "repo": "example-org/api",
+      "number": 3,
+      "kind": "issue",
+      "title": "P1: Webhook schema v2",
+      "url": "https://github.com/example-org/api/issues/3",
+      "owners": [],
+      "priority": "P1",
+      "labels": [
+        "area:api",
+        "evidence:required",
+        "priority:P1"
+      ],
+      "status": "waiting_for_evidence",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "example-org/api#10",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "example-org/web#5",
+          "target": "closed_or_missing"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 2,
+        "checked": 0
+      },
+      "evidence": {
+        "required": true,
+        "supplied_by": [],
+        "linked_pull_requests": [
+          "example-org/api#8"
+        ]
+      },
+      "gaps": [
+        "owner"
+      ],
+      "created_at": "2026-01-03T09:00:00Z",
+      "updated_at": "2026-01-04T17:30:00Z"
+    },
+    {
+      "key": "example-org/api#7",
+      "repo": "example-org/api",
+      "number": 7,
+      "kind": "pull_request",
+      "title": "WIP: retry worker",
+      "url": "https://github.com/example-org/api/pull/7",
+      "owners": [
+        "bob"
+      ],
+      "priority": null,
+      "labels": [],
+      "status": "draft",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "example-org/api#2",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [],
+      "created_at": "2026-01-04T09:00:00Z",
+      "updated_at": "2026-01-05T17:30:00Z",
+      "draft": true,
+      "review_decision": null,
+      "checks": "PENDING",
+      "mergeable": "MERGEABLE"
+    },
+    {
+      "key": "example-org/api#8",
+      "repo": "example-org/api",
+      "number": 8,
+      "kind": "pull_request",
+      "title": "Publish webhook schema v2",
+      "url": "https://github.com/example-org/api/pull/8",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "waiting_for_evidence",
+      "dependencies": [
+        {
+          "type": "fixes",
+          "to": "example-org/api#3",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": true,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [],
+      "created_at": "2026-01-05T09:00:00Z",
+      "updated_at": "2026-01-06T17:30:00Z",
+      "draft": false,
+      "review_decision": null,
+      "checks": "SUCCESS",
+      "mergeable": "MERGEABLE"
+    },
+    {
+      "key": "example-org/api#10",
+      "repo": "example-org/api",
+      "number": 10,
+      "kind": "issue",
+      "title": "Epic: Checkout v2",
+      "url": "https://github.com/example-org/api/issues/10",
+      "owners": [
+        "bob"
+      ],
+      "priority": "P1",
+      "labels": [
+        "epic:checkout",
+        "priority:P1"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-01-01T09:00:00Z",
+      "updated_at": "2026-01-02T17:30:00Z"
+    },
+    {
+      "key": "example-org/web#4",
+      "repo": "example-org/web",
+      "number": 4,
+      "kind": "issue",
+      "title": "P0: Migrate the session store",
+      "url": "https://github.com/example-org/web/issues/4",
+      "owners": [
+        "carol"
+      ],
+      "priority": "P0",
+      "labels": [
+        "area:web",
+        "priority:P0",
+        "status:blocked"
+      ],
+      "status": "blocked",
+      "dependencies": [],
+      "blocked_by": [
+        "label:status:blocked"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 1,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": [
+          "example-org/web#9"
+        ]
+      },
+      "gaps": [],
+      "created_at": "2026-01-02T09:00:00Z",
+      "updated_at": "2026-01-03T17:30:00Z"
+    },
+    {
+      "key": "example-org/web#6",
+      "repo": "example-org/web",
+      "number": 6,
+      "kind": "pull_request",
+      "title": "Rotate signing keys",
+      "url": "https://github.com/example-org/web/pull/6",
+      "owners": [
+        "alice"
+      ],
+      "priority": null,
+      "labels": [
+        "area:security"
+      ],
+      "status": "ready_for_release",
+      "dependencies": [
+        {
+          "type": "fixes",
+          "to": "example-org/api#1",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": true,
+        "supplied_by": [
+          "example-org/web#6"
+        ],
+        "linked_pull_requests": []
+      },
+      "gaps": [],
+      "created_at": "2026-01-06T09:00:00Z",
+      "updated_at": "2026-01-07T17:30:00Z",
+      "draft": false,
+      "review_decision": "APPROVED",
+      "checks": "SUCCESS",
+      "mergeable": "MERGEABLE"
+    },
+    {
+      "key": "example-org/web#9",
+      "repo": "example-org/web",
+      "number": 9,
+      "kind": "pull_request",
+      "title": "Session cache",
+      "url": "https://github.com/example-org/web/pull/9",
+      "owners": [
+        "carol"
+      ],
+      "priority": null,
+      "labels": [],
+      "status": "blocked",
+      "dependencies": [
+        {
+          "type": "blocked_by",
+          "to": "example-org/web#4",
+          "target": "open"
+        },
+        {
+          "type": "refs",
+          "to": "example-org/web#4",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [
+        "example-org/web#4"
+      ],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [],
+      "created_at": "2026-01-07T09:00:00Z",
+      "updated_at": "2026-01-08T17:30:00Z",
+      "draft": false,
+      "review_decision": null,
+      "checks": "FAILURE",
+      "mergeable": "MERGEABLE"
+    },
+    {
+      "key": "example-org/web#11",
+      "repo": "example-org/web",
+      "number": 11,
+      "kind": "pull_request",
+      "title": "build(deps): bump example-lib from 1.2.0 to 1.2.1",
+      "url": "https://github.com/example-org/web/pull/11",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "dependencies"
+      ],
+      "status": "ready_for_release",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [],
+      "created_at": "2026-01-08T09:00:00Z",
+      "updated_at": "2026-01-09T17:30:00Z",
+      "draft": false,
+      "review_decision": null,
+      "checks": "SUCCESS",
+      "mergeable": "MERGEABLE"
+    },
+    {
+      "key": "example-org/web#12",
+      "repo": "example-org/web",
+      "number": 12,
+      "kind": "pull_request",
+      "title": "Fix open redirect after login",
+      "url": "https://github.com/example-org/web/pull/12",
+      "owners": [
+        "dave"
+      ],
+      "priority": "P1",
+      "labels": [
+        "area:security",
+        "priority:P1"
+      ],
+      "status": "in_review",
+      "dependencies": [
+        {
+          "type": "fixes",
+          "to": "example-org/web#13",
+          "target": "closed_or_missing"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [],
+      "created_at": "2026-01-08T09:00:00Z",
+      "updated_at": "2026-01-09T17:30:00Z",
+      "draft": false,
+      "review_decision": "APPROVED",
+      "checks": "SUCCESS",
+      "mergeable": "CONFLICTING"
+    },
+    {
+      "key": "example-user/tools#2",
+      "repo": "example-user/tools",
+      "number": 2,
+      "kind": "issue",
+      "title": "Shared lint config",
+      "url": "https://github.com/example-user/tools/issues/2",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "blocked",
+      "dependencies": [
+        {
+          "type": "depends_on",
+          "to": "example-org/api#2",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "other-org/infra#7",
+          "target": "out_of_scope"
+        }
+      ],
+      "blocked_by": [
+        "example-org/api#2"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 1,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-01-03T09:00:00Z",
+      "updated_at": "2026-01-04T17:30:00Z"
+    },
+    {
+      "key": "example-user/tools#5",
+      "repo": "example-user/tools",
+      "number": 5,
+      "kind": "issue",
+      "title": "Document the reference syntax",
+      "url": "https://github.com/example-user/tools/issues/5",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "area:docs"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-01-04T09:00:00Z",
+      "updated_at": "2026-01-05T17:30:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "from": "example-org/api#2",
+      "to": "example-org/api#1",
+      "type": "depends_on",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "example-org/api#2",
+      "to": "example-org/web#5",
+      "type": "depends_on",
+      "cross_repo": true,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "example-org/api#3",
+      "to": "example-org/api#10",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "example-org/api#3",
+      "to": "example-org/web#5",
+      "type": "blocked_by",
+      "cross_repo": true,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "example-org/api#7",
+      "to": "example-org/api#2",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "example-org/api#8",
+      "to": "example-org/api#3",
+      "type": "fixes",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "example-org/web#6",
+      "to": "example-org/api#1",
+      "type": "fixes",
+      "cross_repo": true,
+      "target": "open"
+    },
+    {
+      "from": "example-org/web#9",
+      "to": "example-org/web#4",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "example-org/web#9",
+      "to": "example-org/web#4",
+      "type": "refs",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "example-org/web#12",
+      "to": "example-org/web#13",
+      "type": "fixes",
+      "cross_repo": false,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "example-user/tools#2",
+      "to": "example-org/api#2",
+      "type": "depends_on",
+      "cross_repo": true,
+      "target": "open"
+    },
+    {
+      "from": "example-user/tools#2",
+      "to": "other-org/infra#7",
+      "type": "blocked_by",
+      "cross_repo": true,
+      "target": "out_of_scope"
+    }
+  ],
+  "groups": {
+    "by_repo": {
+      "example-org/api": [
+        "example-org/api#1",
+        "example-org/api#2",
+        "example-org/api#3",
+        "example-org/api#7",
+        "example-org/api#8",
+        "example-org/api#10"
+      ],
+      "example-org/web": [
+        "example-org/web#4",
+        "example-org/web#6",
+        "example-org/web#9",
+        "example-org/web#11",
+        "example-org/web#12"
+      ],
+      "example-user/tools": [
+        "example-user/tools#2",
+        "example-user/tools#5"
+      ]
+    },
+    "by_label": {
+      "area": {
+        "(none)": [
+          "example-org/api#7",
+          "example-org/api#8",
+          "example-org/api#10",
+          "example-org/web#9",
+          "example-org/web#11",
+          "example-user/tools#2"
+        ],
+        "api": [
+          "example-org/api#3"
+        ],
+        "docs": [
+          "example-user/tools#5"
+        ],
+        "payments": [
+          "example-org/api#2"
+        ],
+        "security": [
+          "example-org/api#1",
+          "example-org/web#6",
+          "example-org/web#12"
+        ],
+        "web": [
+          "example-org/web#4"
+        ]
+      },
+      "epic": {
+        "(none)": [
+          "example-org/api#1",
+          "example-org/api#3",
+          "example-org/api#7",
+          "example-org/api#8",
+          "example-org/web#4",
+          "example-org/web#6",
+          "example-org/web#9",
+          "example-org/web#11",
+          "example-org/web#12",
+          "example-user/tools#2",
+          "example-user/tools#5"
+        ],
+        "checkout": [
+          "example-org/api#2",
+          "example-org/api#10"
+        ]
+      },
+      "evidence": {
+        "required": [
+          "example-org/api#1",
+          "example-org/api#3"
+        ]
+      },
+      "kind": {
+        "security": [
+          "example-org/api#1"
+        ]
+      },
+      "other": {
+        "dependencies": [
+          "example-org/web#11"
+        ]
+      },
+      "priority": {
+        "(none)": [
+          "example-org/api#7",
+          "example-org/api#8",
+          "example-org/web#6",
+          "example-org/web#9",
+          "example-org/web#11",
+          "example-user/tools#2",
+          "example-user/tools#5"
+        ],
+        "P0": [
+          "example-org/api#1",
+          "example-org/web#4"
+        ],
+        "P1": [
+          "example-org/api#2",
+          "example-org/api#3",
+          "example-org/api#10",
+          "example-org/web#12"
+        ]
+      },
+      "status": {
+        "blocked": [
+          "example-org/web#4"
+        ]
+      }
+    },
+    "by_epic": {
+      "(none)": [
+        "example-org/api#1",
+        "example-org/api#8",
+        "example-org/web#4",
+        "example-org/web#6",
+        "example-org/web#9",
+        "example-org/web#11",
+        "example-org/web#12",
+        "example-user/tools#2",
+        "example-user/tools#5"
+      ],
+      "epic:checkout": [
+        "example-org/api#2",
+        "example-org/api#10"
+      ],
+      "example-org/api#10": [
+        "example-org/api#3"
+      ],
+      "example-org/api#2": [
+        "example-org/api#7"
+      ]
+    },
+    "by_status": {
+      "blocked": [
+        "example-org/api#2",
+        "example-org/web#4",
+        "example-org/web#9",
+        "example-user/tools#2"
+      ],
+      "draft": [
+        "example-org/api#7"
+      ],
+      "in_progress": [
+        "example-org/api#1"
+      ],
+      "in_review": [
+        "example-org/web#12"
+      ],
+      "ready_for_release": [
+        "example-org/web#6",
+        "example-org/web#11"
+      ],
+      "todo": [
+        "example-org/api#10",
+        "example-user/tools#5"
+      ],
+      "waiting_for_evidence": [
+        "example-org/api#3",
+        "example-org/api#8"
+      ]
+    }
+  },
+  "views": {
+    "now": [
+      "example-org/api#1"
+    ],
+    "blocked": [
+      "example-org/api#2",
+      "example-org/web#4",
+      "example-org/web#9",
+      "example-user/tools#2"
+    ],
+    "waiting_for_evidence": [
+      "example-org/api#3",
+      "example-org/api#8"
+    ],
+    "security": [
+      "example-org/api#1",
+      "example-org/web#6",
+      "example-org/web#12"
+    ],
+    "ready_for_release": [
+      "example-org/web#6",
+      "example-org/web#11"
+    ]
+  },
+  "gaps": [
+    {
+      "key": "example-org/api#3",
+      "missing": [
+        "owner"
+      ]
+    },
+    {
+      "key": "example-org/api#10",
+      "missing": [
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "example-user/tools#2",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "example-user/tools#5",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    }
+  ],
+  "warnings": []
+}

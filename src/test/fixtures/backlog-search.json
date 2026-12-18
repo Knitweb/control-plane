@@ -1,0 +1,514 @@
+{
+  "_comment": "Synthetic GitHub GraphQL search responses. Owners, repositories, logins and text are made up.",
+  "generated_at": "2026-01-15T12:00:00.000Z",
+  "scope": {
+    "owners": [
+      "example-org"
+    ],
+    "repos": [
+      "example-user/tools"
+    ]
+  },
+  "responses": [
+    {
+      "q": "user:example-org is:open archived:false",
+      "after": null,
+      "data": {
+        "search": {
+          "issueCount": 11,
+          "pageInfo": {
+            "hasNextPage": true,
+            "endCursor": "cursor-1"
+          },
+          "nodes": [
+            {
+              "__typename": "Issue",
+              "number": 1,
+              "title": "P0: Rotate signing keys for the release pipeline",
+              "url": "https://github.com/example-org/api/issues/1",
+              "body": "## Goal\nRotate the release signing keys.\n\n## Acceptance criteria\n- [x] New key generated\n- [ ] Old key revoked\n",
+              "createdAt": "2026-01-01T09:00:00Z",
+              "updatedAt": "2026-01-02T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/api"
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "priority:P0"
+                  },
+                  {
+                    "name": "area:security"
+                  },
+                  {
+                    "name": "kind:security"
+                  },
+                  {
+                    "name": "evidence:required"
+                  }
+                ]
+              },
+              "assignees": {
+                "nodes": [
+                  {
+                    "login": "alice"
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "Issue",
+              "number": 2,
+              "title": "P1: Idempotent payment retries",
+              "url": "https://github.com/example-org/api/issues/2",
+              "body": "Depends on #1 and example-org/web#5.\n\n## Acceptance criteria\n- Retries are idempotent\n",
+              "createdAt": "2026-01-02T09:00:00Z",
+              "updatedAt": "2026-01-03T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/api"
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "priority:P1"
+                  },
+                  {
+                    "name": "area:payments"
+                  },
+                  {
+                    "name": "epic:checkout"
+                  }
+                ]
+              },
+              "assignees": {
+                "nodes": [
+                  {
+                    "login": "bob"
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "Issue",
+              "number": 3,
+              "title": "P1: Webhook schema v2",
+              "url": "https://github.com/example-org/api/issues/3",
+              "body": "Part of #10\n\n**Blocked by:** example-org/web#5\n\n## Acceptance criteria\n- [ ] Schema published\n- [ ] Consumers migrated\n",
+              "createdAt": "2026-01-03T09:00:00Z",
+              "updatedAt": "2026-01-04T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/api"
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "priority:P1"
+                  },
+                  {
+                    "name": "area:api"
+                  },
+                  {
+                    "name": "evidence:required"
+                  }
+                ]
+              },
+              "assignees": {
+                "nodes": []
+              }
+            },
+            {
+              "__typename": "PullRequest",
+              "number": 7,
+              "title": "WIP: retry worker",
+              "url": "https://github.com/example-org/api/pull/7",
+              "body": "Part of #2",
+              "createdAt": "2026-01-04T09:00:00Z",
+              "updatedAt": "2026-01-05T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/api"
+              },
+              "labels": {
+                "nodes": []
+              },
+              "assignees": {
+                "nodes": [
+                  {
+                    "login": "bob"
+                  }
+                ]
+              },
+              "isDraft": true,
+              "reviewDecision": null,
+              "mergeable": "MERGEABLE",
+              "commits": {
+                "nodes": [
+                  {
+                    "commit": {
+                      "statusCheckRollup": {
+                        "state": "PENDING"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "PullRequest",
+              "number": 8,
+              "title": "Publish webhook schema v2",
+              "url": "https://github.com/example-org/api/pull/8",
+              "body": "Fixes #3\n\n## Tests\n`npm test` passes.\n\n```\nBlocked by #1 (inside a code block, so ignored)\n```\n",
+              "createdAt": "2026-01-05T09:00:00Z",
+              "updatedAt": "2026-01-06T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/api"
+              },
+              "labels": {
+                "nodes": []
+              },
+              "assignees": {
+                "nodes": []
+              },
+              "isDraft": false,
+              "reviewDecision": null,
+              "mergeable": "MERGEABLE",
+              "commits": {
+                "nodes": [
+                  {
+                    "commit": {
+                      "statusCheckRollup": {
+                        "state": "SUCCESS"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "Issue",
+              "number": 10,
+              "title": "Epic: Checkout v2",
+              "url": "https://github.com/example-org/api/issues/10",
+              "body": "Tracks #2 and #3.",
+              "createdAt": "2026-01-01T09:00:00Z",
+              "updatedAt": "2026-01-02T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/api"
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "epic:checkout"
+                  },
+                  {
+                    "name": "priority:P1"
+                  }
+                ]
+              },
+              "assignees": {
+                "nodes": [
+                  {
+                    "login": "bob"
+                  }
+                ]
+              }
+            },
+            null
+          ]
+        }
+      }
+    },
+    {
+      "q": "user:example-org is:open archived:false",
+      "after": "cursor-1",
+      "data": {
+        "search": {
+          "issueCount": 11,
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": null
+          },
+          "nodes": [
+            {
+              "__typename": "Issue",
+              "number": 4,
+              "title": "P0: Migrate the session store",
+              "url": "https://github.com/example-org/web/issues/4",
+              "body": "Waiting on the vendor.\n\nBlocks example-org/web#9\n\n## Acceptance criteria\n- [ ] Sessions survive a restart\n",
+              "createdAt": "2026-01-02T09:00:00Z",
+              "updatedAt": "2026-01-03T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/web"
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "priority:P0"
+                  },
+                  {
+                    "name": "area:web"
+                  },
+                  {
+                    "name": "status:blocked"
+                  }
+                ]
+              },
+              "assignees": {
+                "nodes": [
+                  {
+                    "login": "carol"
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "PullRequest",
+              "number": 6,
+              "title": "Rotate signing keys",
+              "url": "https://github.com/example-org/web/pull/6",
+              "body": "Fixes example-org/api#1\n\n## Evidence\n\n```\n$ npm test\npass 12 fail 0\n```\n",
+              "createdAt": "2026-01-06T09:00:00Z",
+              "updatedAt": "2026-01-07T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/web"
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "area:security"
+                  }
+                ]
+              },
+              "assignees": {
+                "nodes": [
+                  {
+                    "login": "alice"
+                  }
+                ]
+              },
+              "isDraft": false,
+              "reviewDecision": "APPROVED",
+              "mergeable": "MERGEABLE",
+              "commits": {
+                "nodes": [
+                  {
+                    "commit": {
+                      "statusCheckRollup": {
+                        "state": "SUCCESS"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "PullRequest",
+              "number": 9,
+              "title": "Session cache",
+              "url": "https://github.com/example-org/web/pull/9",
+              "body": "Refs #4",
+              "createdAt": "2026-01-07T09:00:00Z",
+              "updatedAt": "2026-01-08T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/web"
+              },
+              "labels": {
+                "nodes": []
+              },
+              "assignees": {
+                "nodes": [
+                  {
+                    "login": "carol"
+                  }
+                ]
+              },
+              "isDraft": false,
+              "reviewDecision": null,
+              "mergeable": "MERGEABLE",
+              "commits": {
+                "nodes": [
+                  {
+                    "commit": {
+                      "statusCheckRollup": {
+                        "state": "FAILURE"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "PullRequest",
+              "number": 11,
+              "title": "build(deps): bump example-lib from 1.2.0 to 1.2.1",
+              "url": "https://github.com/example-org/web/pull/11",
+              "body": "Dependency update.",
+              "createdAt": "2026-01-08T09:00:00Z",
+              "updatedAt": "2026-01-09T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/web"
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "dependencies"
+                  }
+                ]
+              },
+              "assignees": {
+                "nodes": []
+              },
+              "isDraft": false,
+              "reviewDecision": null,
+              "mergeable": "MERGEABLE",
+              "commits": {
+                "nodes": [
+                  {
+                    "commit": {
+                      "statusCheckRollup": {
+                        "state": "SUCCESS"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "PullRequest",
+              "number": 12,
+              "title": "Fix open redirect after login",
+              "url": "https://github.com/example-org/web/pull/12",
+              "body": "Closes #13",
+              "createdAt": "2026-01-08T09:00:00Z",
+              "updatedAt": "2026-01-09T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/web"
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "area:security"
+                  },
+                  {
+                    "name": "priority:P1"
+                  }
+                ]
+              },
+              "assignees": {
+                "nodes": [
+                  {
+                    "login": "dave"
+                  }
+                ]
+              },
+              "isDraft": false,
+              "reviewDecision": "APPROVED",
+              "mergeable": "CONFLICTING",
+              "commits": {
+                "nodes": [
+                  {
+                    "commit": {
+                      "statusCheckRollup": {
+                        "state": "SUCCESS"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "Issue",
+              "number": 1,
+              "title": "P0: Rotate signing keys for the release pipeline",
+              "url": "https://github.com/example-org/api/issues/1",
+              "body": "## Goal\nRotate the release signing keys.\n\n## Acceptance criteria\n- [x] New key generated\n- [ ] Old key revoked\n",
+              "createdAt": "2026-01-01T09:00:00Z",
+              "updatedAt": "2026-01-02T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-org/api"
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "priority:P0"
+                  },
+                  {
+                    "name": "area:security"
+                  },
+                  {
+                    "name": "kind:security"
+                  },
+                  {
+                    "name": "evidence:required"
+                  }
+                ]
+              },
+              "assignees": {
+                "nodes": [
+                  {
+                    "login": "alice"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "q": "repo:example-user/tools is:open archived:false",
+      "after": null,
+      "data": {
+        "search": {
+          "issueCount": 2,
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": null
+          },
+          "nodes": [
+            {
+              "__typename": "Issue",
+              "number": 2,
+              "title": "Shared lint config",
+              "url": "https://github.com/example-user/tools/issues/2",
+              "body": "Depends on https://github.com/example-org/api/issues/2, blocked by other-org/infra#7\n\n- [ ] Config published\n",
+              "createdAt": "2026-01-03T09:00:00Z",
+              "updatedAt": "2026-01-04T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-user/tools"
+              },
+              "labels": {
+                "nodes": []
+              },
+              "assignees": {
+                "nodes": []
+              }
+            },
+            {
+              "__typename": "Issue",
+              "number": 5,
+              "title": "Document the reference syntax",
+              "url": "https://github.com/example-user/tools/issues/5",
+              "body": "Write `depends on #2` to declare a dependency.\n\n> Fixes #2\n\n<!-- Blocked by #2 -->\n",
+              "createdAt": "2026-01-04T09:00:00Z",
+              "updatedAt": "2026-01-05T17:30:00Z",
+              "repository": {
+                "nameWithOwner": "example-user/tools"
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "area:docs"
+                  }
+                ]
+              },
+              "assignees": {
+                "nodes": []
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

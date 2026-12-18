@@ -14,6 +14,7 @@
 - Keep the outbox outside the repository and restrict it to owner read/write permissions.
 - Treat all webhook payloads and adapter responses as untrusted data.
 - Do not add arbitrary outbound URL fetching or shell execution to adapters.
+- The backlog generator (`npm run backlog`) is an operator CLI outside the service. It calls only `https://api.github.com/graphql`, with a token read from `GITHUB_TOKEN` or `GH_TOKEN` that is never logged or written out. Owner and repository names are validated before they reach a search query. Issue text is treated as untrusted: it is parsed for references but not stored, and titles are escaped in the Markdown view. Output goes to the Git-ignored `data/` directory by default and can contain titles from private repositories.
 - Deployments follow `docs/deployment-hardening.md`: digest-pinned images (enforced in CI for tracked Compose files), data services on internal networks, and no unauthenticated data-service access. `npm run smoke` proves that a deployed control plane rejects unauthenticated requests.
 
 ## Security backlog

@@ -8,6 +8,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "smoke": "node dist/smoke.js",
+    "backlog": "node dist/backlog-github.js",
+    "backlog:sample": "npm run build && node dist/backlog-github.js --fixture src/test/fixtures/backlog-search.json --out docs/examples/backlog",
     "test": "npm run build && node --test dist/test/*.test.js"
   },
   "engines": {
