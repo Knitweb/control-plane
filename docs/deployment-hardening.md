@@ -6,13 +6,13 @@ answers the acceptance criteria of #14.
 
 ## Status
 
-- This repository holds no Compose file or deployment manifest yet. The Paperclip Compose
-  file named in #14 lives outside it and has not been promoted. The local remediation
-  reported in #14 (`custom-paperclip` commit `f6a93e8`) is in no reviewed repository and
-  could not be verified, so nothing here relies on it.
-- What is in place: an image pinning script with a CI gate, a deployment smoke check for
-  the control plane, and the requirements below. A Compose file promoted into this
-  repository must meet them before it is merged.
+- `compose.yaml` and `Dockerfile` deploy the control plane itself with the defaults in
+  section 6. CI builds and starts that stack, then runs the checks below against it.
+- The Paperclip Compose file named in #14 (Neo4j, Kafka, ZooKeeper, Redis) lives outside
+  this repository and has not been promoted. The local remediation reported in #14
+  (`custom-paperclip` commit `f6a93e8`) is in no reviewed repository and could not be
+  verified, so nothing here relies on it. That file must meet sections 1-5 before it is
+  merged here.
 
 ## 1. Pinned images
 
@@ -114,3 +114,24 @@ each command must fail:
 
 Once the Paperclip Compose file is promoted here, these checks belong in a script next to
 it, run against the started stack in CI.
+
+## 6. Control-plane Compose defaults
+
+`compose.yaml` holds these defaults; `scripts/check-compose.sh` fails if one is dropped.
+
+| Default | How |
+|---|---|
+| Loopback only | Published on `127.0.0.1:8787`. Set `CONTROL_PLANE_BIND_ADDRESS` only when an authenticated TLS edge sits in front. |
+| No default secrets | `${GITHUB_WEBHOOK_SECRET:?}` and `${CONTROL_PLANE_ADMIN_TOKEN:?}`: Compose refuses to start while either is unset or empty. `.env.example` leaves both empty, so an unfilled copy fails too. `dist/server.js` refuses to start without them as well. |
+| Pinned base | `Dockerfile` `FROM` lines carry version tag and digest. The built service has no `image:` line. |
+| Least privilege | Runs as `node` (not root), `read_only: true` root filesystem, `/tmp` as a small `noexec` tmpfs, the outbox on a named volume, `no-new-privileges`, `cap_drop: [ALL]`. |
+| Bounded | `cpus: 0.50`, `memory: 256M`, `pids: 64`. Raise them on purpose. |
+| Healthcheck | `GET /health` on `127.0.0.1` inside the container; keep `127.0.0.1` in `CONTROL_PLANE_TRUSTED_HOSTS`. |
+
+```bash
+cp .env.example .env                       # fill both secrets: openssl rand -hex 32
+scripts/check-compose.sh                   # static checks, no Docker daemon needed
+docker compose up --detach --build --wait
+npm run smoke -- http://127.0.0.1:8787     # unauthenticated access is rejected
+scripts/check-compose.sh --running         # non-root, read-only root, outbox writable
+```

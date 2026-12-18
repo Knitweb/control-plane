@@ -1,0 +1,57 @@
+# Hardened Compose deployment of the control plane (docs/deployment-hardening.md).
+#
+#   cp .env.example .env    # then fill in both secrets
+#   docker compose up --detach --build --wait
+#   npm run smoke -- http://127.0.0.1:8787
+#
+# Compose refuses to start while GITHUB_WEBHOOK_SECRET or CONTROL_PLANE_ADMIN_TOKEN is unset
+# or empty. The port is published on 127.0.0.1 only, unless CONTROL_PLANE_BIND_ADDRESS
+# says otherwise; keep it that way until an authenticated TLS edge sits in front.
+name: knitweb-control-plane
+
+services:
+  control-plane:
+    # Built here from a digest-pinned base image, so there is no image: line to pin.
+    build:
+      context: .
+    command: ["node", "dist/server.js"]
+    init: true
+    environment:
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:?set GITHUB_WEBHOOK_SECRET}
+      CONTROL_PLANE_ADMIN_TOKEN: ${CONTROL_PLANE_ADMIN_TOKEN:?set CONTROL_PLANE_ADMIN_TOKEN}
+      # Listen address inside the container only. Host exposure is decided by ports: below.
+      CONTROL_PLANE_HOST: 0.0.0.0
+      CONTROL_PLANE_PORT: "8787"
+      CONTROL_PLANE_OUTBOX_PATH: /app/data/outbox.jsonl
+      # Keep 127.0.0.1 in this list: the healthcheck below uses it.
+      CONTROL_PLANE_TRUSTED_HOSTS: ${CONTROL_PLANE_TRUSTED_HOSTS:-127.0.0.1,localhost}
+      CONTROL_PLANE_TRUSTED_PROXIES: ${CONTROL_PLANE_TRUSTED_PROXIES:-}
+      CONTROL_PLANE_WEBHOOK_RATE_LIMIT: ${CONTROL_PLANE_WEBHOOK_RATE_LIMIT:-60}
+    ports:
+      - "${CONTROL_PLANE_BIND_ADDRESS:-127.0.0.1}:${CONTROL_PLANE_PUBLISH_PORT:-8787}:8787"
+    volumes:
+      - outbox:/app/data
+    user: node
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+          pids: 64
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  outbox: {}
