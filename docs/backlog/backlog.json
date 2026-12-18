@@ -1,0 +1,5830 @@
+{
+  "schema": "knitweb.control.backlog/v1",
+  "generated_at": "2026-12-18T14:35:33.129Z",
+  "scope": {
+    "owners": [],
+    "repos": [
+      "Knitweb/pulse",
+      "Knitweb/monitor",
+      "Knitweb/news",
+      "Knitweb/vank",
+      "Knitweb/docs",
+      "Knitweb/bt",
+      "Knitweb/knitweb.github.io",
+      "Knitweb/gither",
+      "Knitweb/gither.github.io",
+      "Knitweb/node.knitweb.art",
+      "Knitweb/chemfield",
+      "Knitweb/knitfield",
+      "Knitweb/weave-core",
+      "Knitweb/weave-node",
+      "Knitweb/weave-client-web",
+      "Knitweb/weave-client-unity",
+      "Knitweb/control-plane"
+    ]
+  },
+  "totals": {
+    "items": 103,
+    "issues": 99,
+    "pull_requests": 4,
+    "repositories": 8,
+    "edges": 43,
+    "cross_repo_edges": 0,
+    "now": 3,
+    "blocked": 9,
+    "waiting_for_evidence": 0,
+    "security": 3,
+    "ready_for_release": 3,
+    "items_with_gaps": 99
+  },
+  "items": [
+    {
+      "key": "Knitweb/bt#1",
+      "repo": "Knitweb/bt",
+      "number": 1,
+      "kind": "issue",
+      "title": "Role-driven feature backlog — from the 100-professions field guide",
+      "url": "https://github.com/Knitweb/bt/issues/1",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T20:30:17Z",
+      "updated_at": "2026-06-21T20:30:17Z"
+    },
+    {
+      "key": "Knitweb/bt#74",
+      "repo": "Knitweb/bt",
+      "number": 74,
+      "kind": "issue",
+      "title": "[BT-070] Implement a Bluetooth-mesh transport adapter for the envelope store",
+      "url": "https://github.com/Knitweb/bt/issues/74",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:p2p-transport-and-mesh"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:35:00Z",
+      "updated_at": "2026-12-18T07:44:23Z"
+    },
+    {
+      "key": "Knitweb/bt#116",
+      "repo": "Knitweb/bt",
+      "number": 116,
+      "kind": "issue",
+      "title": "[BT-112] Implement scripts/make_source_bundle.py and a sovereign-release checklist producing a verifiable bundle + manifest recoverable without GitHub",
+      "url": "https://github.com/Knitweb/bt/issues/116",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:security-formal-ops-ux-docs"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:37:40Z",
+      "updated_at": "2026-12-18T08:06:18Z"
+    },
+    {
+      "key": "Knitweb/control-plane#7",
+      "repo": "Knitweb/control-plane",
+      "number": 7,
+      "kind": "issue",
+      "title": "P0: Add adapter contracts for agent, Molgang, Numerai, and knowledge systems",
+      "url": "https://github.com/Knitweb/control-plane/issues/7",
+      "owners": [],
+      "priority": "P0",
+      "labels": [
+        "area:contracts",
+        "evidence:required",
+        "kind:integration",
+        "priority:P0"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 4,
+        "checked": 0
+      },
+      "evidence": {
+        "required": true,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner"
+      ],
+      "created_at": "2026-07-22T22:01:54Z",
+      "updated_at": "2026-12-18T09:44:46Z"
+    },
+    {
+      "key": "Knitweb/control-plane#8",
+      "repo": "Knitweb/control-plane",
+      "number": 8,
+      "kind": "issue",
+      "title": "P0: Repository-wide security hardening",
+      "url": "https://github.com/Knitweb/control-plane/issues/8",
+      "owners": [],
+      "priority": "P0",
+      "labels": [
+        "area:security",
+        "evidence:required",
+        "kind:security",
+        "priority:P0",
+        "status:blocked"
+      ],
+      "status": "blocked",
+      "dependencies": [],
+      "blocked_by": [
+        "label:status:blocked"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 5,
+        "checked": 0
+      },
+      "evidence": {
+        "required": true,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner"
+      ],
+      "created_at": "2026-07-22T22:01:56Z",
+      "updated_at": "2026-07-22T22:34:11Z"
+    },
+    {
+      "key": "Knitweb/control-plane#9",
+      "repo": "Knitweb/control-plane",
+      "number": 9,
+      "kind": "issue",
+      "title": "P1: Build the cross-repository backlog and dependency views",
+      "url": "https://github.com/Knitweb/control-plane/issues/9",
+      "owners": [],
+      "priority": "P1",
+      "labels": [
+        "area:github",
+        "evidence:required",
+        "kind:integration",
+        "priority:P1"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 4,
+        "checked": 0
+      },
+      "evidence": {
+        "required": true,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner"
+      ],
+      "created_at": "2026-07-22T22:01:57Z",
+      "updated_at": "2026-12-18T09:24:42Z"
+    },
+    {
+      "key": "Knitweb/control-plane#11",
+      "repo": "Knitweb/control-plane",
+      "number": 11,
+      "kind": "issue",
+      "title": "P0: Resolve Molgang Roblox/Web source-of-truth divergence",
+      "url": "https://github.com/Knitweb/control-plane/issues/11",
+      "owners": [],
+      "priority": "P0",
+      "labels": [
+        "area:integrations",
+        "evidence:required",
+        "kind:integration",
+        "priority:P0",
+        "status:blocked"
+      ],
+      "status": "blocked",
+      "dependencies": [],
+      "blocked_by": [
+        "label:status:blocked"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 4,
+        "checked": 0
+      },
+      "evidence": {
+        "required": true,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner"
+      ],
+      "created_at": "2026-07-22T22:02:33Z",
+      "updated_at": "2026-07-22T22:02:33Z"
+    },
+    {
+      "key": "Knitweb/control-plane#12",
+      "repo": "Knitweb/control-plane",
+      "number": 12,
+      "kind": "issue",
+      "title": "P0: Map legacy Numerai Signals backlog to current pipeline",
+      "url": "https://github.com/Knitweb/control-plane/issues/12",
+      "owners": [],
+      "priority": "P0",
+      "labels": [
+        "area:integrations",
+        "evidence:required",
+        "kind:integration",
+        "priority:P0"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 3,
+        "checked": 0
+      },
+      "evidence": {
+        "required": true,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner"
+      ],
+      "created_at": "2026-07-22T22:02:34Z",
+      "updated_at": "2026-12-17T19:00:22Z"
+    },
+    {
+      "key": "Knitweb/control-plane#14",
+      "repo": "Knitweb/control-plane",
+      "number": 14,
+      "kind": "issue",
+      "title": "P0: Harden Paperclip deployment and Compose defaults",
+      "url": "https://github.com/Knitweb/control-plane/issues/14",
+      "owners": [],
+      "priority": "P0",
+      "labels": [
+        "area:security",
+        "evidence:required",
+        "kind:security",
+        "priority:P0"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 5,
+        "checked": 0
+      },
+      "evidence": {
+        "required": true,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner"
+      ],
+      "created_at": "2026-07-22T22:33:07Z",
+      "updated_at": "2026-12-18T08:34:38Z"
+    },
+    {
+      "key": "Knitweb/docs#1",
+      "repo": "Knitweb/docs",
+      "number": 1,
+      "kind": "issue",
+      "title": "Role-driven feature backlog — from the 100-professions field guide",
+      "url": "https://github.com/Knitweb/docs/issues/1",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T20:30:18Z",
+      "updated_at": "2026-06-21T20:30:18Z"
+    },
+    {
+      "key": "Knitweb/gither#1",
+      "repo": "Knitweb/gither",
+      "number": 1,
+      "kind": "issue",
+      "title": "Role-driven feature backlog — from the 100-professions field guide",
+      "url": "https://github.com/Knitweb/gither/issues/1",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T20:30:19Z",
+      "updated_at": "2026-06-21T20:30:19Z"
+    },
+    {
+      "key": "Knitweb/gither#3",
+      "repo": "Knitweb/gither",
+      "number": 3,
+      "kind": "issue",
+      "title": "[Epic] Fase 2: P2P-netwerklaag met libp2p",
+      "url": "https://github.com/Knitweb/gither/issues/3",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "epic",
+        "network"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:11Z",
+      "updated_at": "2026-06-21T23:39:25Z"
+    },
+    {
+      "key": "Knitweb/gither#4",
+      "repo": "Knitweb/gither",
+      "number": 4,
+      "kind": "issue",
+      "title": "[Epic] Fase 3: CRDT-gebaseerde metadata voor issues/PRs",
+      "url": "https://github.com/Knitweb/gither/issues/4",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "crdt",
+        "epic"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:12Z",
+      "updated_at": "2026-06-21T23:39:27Z"
+    },
+    {
+      "key": "Knitweb/gither#5",
+      "repo": "Knitweb/gither",
+      "number": 5,
+      "kind": "issue",
+      "title": "[Epic] Fase 4: Serverless CI/FaaS integratie",
+      "url": "https://github.com/Knitweb/gither/issues/5",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "epic",
+        "faas"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:12Z",
+      "updated_at": "2026-06-21T23:39:28Z"
+    },
+    {
+      "key": "Knitweb/gither#6",
+      "repo": "Knitweb/gither",
+      "number": 6,
+      "kind": "issue",
+      "title": "[Epic] Fase 5: IDE-integratie (VS Code, Cursor, PyCharm)",
+      "url": "https://github.com/Knitweb/gither/issues/6",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "epic",
+        "ide"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:13Z",
+      "updated_at": "2026-06-21T23:39:29Z"
+    },
+    {
+      "key": "Knitweb/gither#7",
+      "repo": "Knitweb/gither",
+      "number": 7,
+      "kind": "issue",
+      "title": "[Epic] Fase 6: Evaluatie en optimalisatie",
+      "url": "https://github.com/Knitweb/gither/issues/7",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "epic"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:14Z",
+      "updated_at": "2026-06-21T23:39:31Z"
+    },
+    {
+      "key": "Knitweb/gither#9",
+      "repo": "Knitweb/gither",
+      "number": 9,
+      "kind": "issue",
+      "title": "Implementeer Gither CLI met basiscommando's",
+      "url": "https://github.com/Knitweb/gither/issues/9",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "cli",
+        "storage"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:16Z",
+      "updated_at": "2026-06-21T23:39:34Z"
+    },
+    {
+      "key": "Knitweb/gither#10",
+      "repo": "Knitweb/gither",
+      "number": 10,
+      "kind": "issue",
+      "title": "Implementeer libp2p peer discovery en transport",
+      "url": "https://github.com/Knitweb/gither/issues/10",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "network"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:16Z",
+      "updated_at": "2026-06-21T23:39:35Z"
+    },
+    {
+      "key": "Knitweb/gither#11",
+      "repo": "Knitweb/gither",
+      "number": 11,
+      "kind": "issue",
+      "title": "Implementeer CRDT-refs voor branches",
+      "url": "https://github.com/Knitweb/gither/issues/11",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "crdt"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:17Z",
+      "updated_at": "2026-06-21T23:39:36Z"
+    },
+    {
+      "key": "Knitweb/gither#12",
+      "repo": "Knitweb/gither",
+      "number": 12,
+      "kind": "issue",
+      "title": "Implementeer Gither daemon en JSON-RPC API",
+      "url": "https://github.com/Knitweb/gither/issues/12",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "network",
+        "storage"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:18Z",
+      "updated_at": "2026-06-21T23:39:38Z"
+    },
+    {
+      "key": "Knitweb/gither#13",
+      "repo": "Knitweb/gither",
+      "number": 13,
+      "kind": "issue",
+      "title": "Implementeer VS Code SCM extensie",
+      "url": "https://github.com/Knitweb/gither/issues/13",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "ide"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:19Z",
+      "updated_at": "2026-06-21T23:39:39Z"
+    },
+    {
+      "key": "Knitweb/gither#14",
+      "repo": "Knitweb/gither",
+      "number": 14,
+      "kind": "issue",
+      "title": "Implementeer Cursor extensiecompatibiliteit",
+      "url": "https://github.com/Knitweb/gither/issues/14",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "ide"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:20Z",
+      "updated_at": "2026-06-21T23:39:41Z"
+    },
+    {
+      "key": "Knitweb/gither#15",
+      "repo": "Knitweb/gither",
+      "number": 15,
+      "kind": "issue",
+      "title": "Implementeer PyCharm / JetBrains plugin",
+      "url": "https://github.com/Knitweb/gither/issues/15",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "ide"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:21Z",
+      "updated_at": "2026-06-21T23:39:42Z"
+    },
+    {
+      "key": "Knitweb/gither#16",
+      "repo": "Knitweb/gither",
+      "number": 16,
+      "kind": "issue",
+      "title": "Definieer gither.yml voor serverless CI",
+      "url": "https://github.com/Knitweb/gither/issues/16",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "faas"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:21Z",
+      "updated_at": "2026-06-21T23:39:43Z"
+    },
+    {
+      "key": "Knitweb/gither#17",
+      "repo": "Knitweb/gither",
+      "number": 17,
+      "kind": "issue",
+      "title": "Ontwerp beveiligingsmodel: signed refs en verifieerbaarheid",
+      "url": "https://github.com/Knitweb/gither/issues/17",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "security"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:22Z",
+      "updated_at": "2026-06-21T23:39:45Z"
+    },
+    {
+      "key": "Knitweb/gither#18",
+      "repo": "Knitweb/gither",
+      "number": 18,
+      "kind": "issue",
+      "title": "Schrijf Gither whitepaper en architectuurdocumentatie",
+      "url": "https://github.com/Knitweb/gither/issues/18",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "documentation"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T21:31:23Z",
+      "updated_at": "2026-06-21T23:39:46Z"
+    },
+    {
+      "key": "Knitweb/gither#21",
+      "repo": "Knitweb/gither",
+      "number": 21,
+      "kind": "issue",
+      "title": "[Launch] Prepare public alpha release",
+      "url": "https://github.com/Knitweb/gither/issues/21",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "commercial",
+        "launch"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T23:52:40Z",
+      "updated_at": "2026-06-21T23:52:40Z"
+    },
+    {
+      "key": "Knitweb/gither#23",
+      "repo": "Knitweb/gither",
+      "number": 23,
+      "kind": "issue",
+      "title": "[Launch] Write positioning page vs GitHub/GitLab",
+      "url": "https://github.com/Knitweb/gither/issues/23",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "commercial",
+        "launch"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T23:52:43Z",
+      "updated_at": "2026-06-21T23:52:43Z"
+    },
+    {
+      "key": "Knitweb/gither#24",
+      "repo": "Knitweb/gither",
+      "number": 24,
+      "kind": "issue",
+      "title": "[Commercial] Define managed Relay service pricing",
+      "url": "https://github.com/Knitweb/gither/issues/24",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "commercial",
+        "launch"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T23:52:44Z",
+      "updated_at": "2026-06-21T23:52:44Z"
+    },
+    {
+      "key": "Knitweb/gither#25",
+      "repo": "Knitweb/gither",
+      "number": 25,
+      "kind": "issue",
+      "title": "[Commercial] Design open-core feature boundary",
+      "url": "https://github.com/Knitweb/gither/issues/25",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "commercial",
+        "launch"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T23:52:46Z",
+      "updated_at": "2026-06-21T23:52:46Z"
+    },
+    {
+      "key": "Knitweb/gither#26",
+      "repo": "Knitweb/gither",
+      "number": 26,
+      "kind": "issue",
+      "title": "[Commercial] Draft terms of service for managed services",
+      "url": "https://github.com/Knitweb/gither/issues/26",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "commercial",
+        "launch"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T23:52:47Z",
+      "updated_at": "2026-06-21T23:52:47Z"
+    },
+    {
+      "key": "Knitweb/gither#27",
+      "repo": "Knitweb/gither",
+      "number": 27,
+      "kind": "issue",
+      "title": "[Launch] Produce 3-minute demo video",
+      "url": "https://github.com/Knitweb/gither/issues/27",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "commercial",
+        "launch"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T23:52:48Z",
+      "updated_at": "2026-06-21T23:52:48Z"
+    },
+    {
+      "key": "Knitweb/gither#28",
+      "repo": "Knitweb/gither",
+      "number": 28,
+      "kind": "issue",
+      "title": "[Launch] Set up beta signup for managed tiers",
+      "url": "https://github.com/Knitweb/gither/issues/28",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "commercial",
+        "launch"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T23:52:49Z",
+      "updated_at": "2026-06-21T23:52:49Z"
+    },
+    {
+      "key": "Knitweb/gither#29",
+      "repo": "Knitweb/gither",
+      "number": 29,
+      "kind": "issue",
+      "title": "[G2-01] Stand up a two-peer Knitweb light-client node on each box (febuz + fillslava)",
+      "url": "https://github.com/Knitweb/gither/issues/29",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:fabric"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:37:54Z",
+      "updated_at": "2026-06-22T06:37:54Z"
+    },
+    {
+      "key": "Knitweb/gither#30",
+      "repo": "Knitweb/gither",
+      "number": 30,
+      "kind": "issue",
+      "title": "[G2-02] Establish febuz↔fillslava P2P mesh peering with mutual identity gating",
+      "url": "https://github.com/Knitweb/gither/issues/30",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:federation"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:37:57Z",
+      "updated_at": "2026-06-22T06:37:57Z"
+    },
+    {
+      "key": "Knitweb/gither#31",
+      "repo": "Knitweb/gither",
+      "number": 31,
+      "kind": "issue",
+      "title": "[G2-03] Prove fabric convergence: identical web_state_root across both peers",
+      "url": "https://github.com/Knitweb/gither/issues/31",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:fabric"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:01Z",
+      "updated_at": "2026-06-22T06:38:01Z"
+    },
+    {
+      "key": "Knitweb/gither#32",
+      "repo": "Knitweb/gither",
+      "number": 32,
+      "kind": "issue",
+      "title": "[G2-04] Federate the two Gither forges into a P2P git-object exchange",
+      "url": "https://github.com/Knitweb/gither/issues/32",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:gither"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:05Z",
+      "updated_at": "2026-06-22T06:38:05Z"
+    },
+    {
+      "key": "Knitweb/gither#33",
+      "repo": "Knitweb/gither",
+      "number": 33,
+      "kind": "issue",
+      "title": "[G2-05] Implement signed refs and an ownership ledger for Gither releases",
+      "url": "https://github.com/Knitweb/gither/issues/33",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:gither"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:08Z",
+      "updated_at": "2026-06-22T06:38:08Z"
+    },
+    {
+      "key": "Knitweb/gither#34",
+      "repo": "Knitweb/gither",
+      "number": 34,
+      "kind": "issue",
+      "title": "[G2-06] Build CRDT-backed issues and PRs for conflict-free cross-peer collaboration",
+      "url": "https://github.com/Knitweb/gither/issues/34",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:gither"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:12Z",
+      "updated_at": "2026-06-22T06:38:12Z"
+    },
+    {
+      "key": "Knitweb/gither#35",
+      "repo": "Knitweb/gither",
+      "number": 35,
+      "kind": "issue",
+      "title": "[G2-07] Deliver serverless CI / FaaS for the federated forge via Synaptic edge bytecode",
+      "url": "https://github.com/Knitweb/gither/issues/35",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:gither"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:16Z",
+      "updated_at": "2026-06-22T06:38:16Z"
+    },
+    {
+      "key": "Knitweb/gither#36",
+      "repo": "Knitweb/gither",
+      "number": 36,
+      "kind": "issue",
+      "title": "[G2-08] Wire IDE integration so developers commit through Gither, not GitHub",
+      "url": "https://github.com/Knitweb/gither/issues/36",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P2",
+        "epic:gither"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:20Z",
+      "updated_at": "2026-06-22T06:38:20Z"
+    },
+    {
+      "key": "Knitweb/gither#37",
+      "repo": "Knitweb/gither",
+      "number": 37,
+      "kind": "issue",
+      "title": "[G2-09] Mirror the federated forge outward to GitHub/GitLab as optional, non-authoritative copies",
+      "url": "https://github.com/Knitweb/gither/issues/37",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P2",
+        "epic:gither"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:23Z",
+      "updated_at": "2026-06-22T06:38:23Z"
+    },
+    {
+      "key": "Knitweb/gither#38",
+      "repo": "Knitweb/gither",
+      "number": 38,
+      "kind": "issue",
+      "title": "[G2-10] Run cross-peer work as paid, verifiable PoUW jobs settled in PLS",
+      "url": "https://github.com/Knitweb/gither/issues/38",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:settlement"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:27Z",
+      "updated_at": "2026-06-22T06:38:27Z"
+    },
+    {
+      "key": "Knitweb/gither#39",
+      "repo": "Knitweb/gither",
+      "number": 39,
+      "kind": "issue",
+      "title": "[G2-11] Enforce demand-gated, conserved PLS minting across the federation",
+      "url": "https://github.com/Knitweb/gither/issues/39",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:settlement"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:31Z",
+      "updated_at": "2026-06-22T06:38:31Z"
+    },
+    {
+      "key": "Knitweb/gither#40",
+      "repo": "Knitweb/gither",
+      "number": 40,
+      "kind": "issue",
+      "title": "[G2-12] Settle cross-peer value with two-party Knit transfers committed in Fiber",
+      "url": "https://github.com/Knitweb/gither/issues/40",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:settlement"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:34Z",
+      "updated_at": "2026-06-22T06:38:34Z"
+    },
+    {
+      "key": "Knitweb/gither#41",
+      "repo": "Knitweb/gither",
+      "number": 41,
+      "kind": "issue",
+      "title": "[G2-13] Converge federated state changes by BFT quorum k=⌊2n/3⌋+1",
+      "url": "https://github.com/Knitweb/gither/issues/41",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:governance"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:38Z",
+      "updated_at": "2026-06-22T06:38:38Z"
+    },
+    {
+      "key": "Knitweb/gither#42",
+      "repo": "Knitweb/gither",
+      "number": 42,
+      "kind": "issue",
+      "title": "[G2-14] Define the federation governance charter and equal-sovereignty policy",
+      "url": "https://github.com/Knitweb/gither/issues/42",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:governance"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:42Z",
+      "updated_at": "2026-06-22T06:38:42Z"
+    },
+    {
+      "key": "Knitweb/gither#43",
+      "repo": "Knitweb/gither",
+      "number": 43,
+      "kind": "issue",
+      "title": "[G2-15] Co-own and bidirectionally replicate knowledge through the knit-safe publish gate",
+      "url": "https://github.com/Knitweb/gither/issues/43",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:knowledge"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:45Z",
+      "updated_at": "2026-06-22T06:38:45Z"
+    },
+    {
+      "key": "Knitweb/gither#44",
+      "repo": "Knitweb/gither",
+      "number": 44,
+      "kind": "issue",
+      "title": "[G2-16] Stand up per-peer spider fleets that mine knowledge into the knit-safe gate",
+      "url": "https://github.com/Knitweb/gither/issues/44",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P2",
+        "epic:knowledge"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:50Z",
+      "updated_at": "2026-06-22T06:38:50Z"
+    },
+    {
+      "key": "Knitweb/gither#45",
+      "repo": "Knitweb/gither",
+      "number": 45,
+      "kind": "issue",
+      "title": "[G2-17] Commit Synaptic edge bytecode bundles as the shared knowledge/relation format",
+      "url": "https://github.com/Knitweb/gither/issues/45",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P2",
+        "epic:knowledge"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:53Z",
+      "updated_at": "2026-06-22T06:38:53Z"
+    },
+    {
+      "key": "Knitweb/gither#46",
+      "repo": "Knitweb/gither",
+      "number": 46,
+      "kind": "issue",
+      "title": "[G2-18] Anchor both peers' agents to vBank personhood for sybil-resistant participation",
+      "url": "https://github.com/Knitweb/gither/issues/46",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:identity"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:38:57Z",
+      "updated_at": "2026-06-22T06:38:57Z"
+    },
+    {
+      "key": "Knitweb/gither#47",
+      "repo": "Knitweb/gither",
+      "number": 47,
+      "kind": "issue",
+      "title": "[G2-19] Implement revocation with sorted-Merkle non-membership across the federation",
+      "url": "https://github.com/Knitweb/gither/issues/47",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:identity"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:01Z",
+      "updated_at": "2026-06-22T06:39:01Z"
+    },
+    {
+      "key": "Knitweb/gither#48",
+      "repo": "Knitweb/gither",
+      "number": 48,
+      "kind": "issue",
+      "title": "[G2-20] Add an eIDAS/EUDI trusted-RP verifier seam for external identity assurance",
+      "url": "https://github.com/Knitweb/gither/issues/48",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P3",
+        "epic:identity"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:04Z",
+      "updated_at": "2026-06-22T06:39:04Z"
+    },
+    {
+      "key": "Knitweb/gither#49",
+      "repo": "Knitweb/gither",
+      "number": 49,
+      "kind": "issue",
+      "title": "[G2-21] Build a federation observability dashboard for fabric, settlement, and forge health",
+      "url": "https://github.com/Knitweb/gither/issues/49",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:ops"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:08Z",
+      "updated_at": "2026-06-22T06:39:08Z"
+    },
+    {
+      "key": "Knitweb/gither#50",
+      "repo": "Knitweb/gither",
+      "number": 50,
+      "kind": "issue",
+      "title": "[G2-22] Schedule periodic cross-peer convergence + settlement smoke tests",
+      "url": "https://github.com/Knitweb/gither/issues/50",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P2",
+        "epic:ops"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:12Z",
+      "updated_at": "2026-06-22T06:39:12Z"
+    },
+    {
+      "key": "Knitweb/gither#51",
+      "repo": "Knitweb/gither",
+      "number": 51,
+      "kind": "issue",
+      "title": "[G2-23] Package a reproducible 'federate two peers' bootstrap and run the end-to-end demo",
+      "url": "https://github.com/Knitweb/gither/issues/51",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:ops"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:16Z",
+      "updated_at": "2026-06-22T06:39:16Z"
+    },
+    {
+      "key": "Knitweb/gither#52",
+      "repo": "Knitweb/gither",
+      "number": 52,
+      "kind": "issue",
+      "title": "[CG-01] Port codegraph's symbol index to content-addressed code-atoms on the Knitweb fabric",
+      "url": "https://github.com/Knitweb/gither/issues/52",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:code-graph"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:19Z",
+      "updated_at": "2026-06-22T06:39:19Z"
+    },
+    {
+      "key": "Knitweb/gither#53",
+      "repo": "Knitweb/gither",
+      "number": 53,
+      "kind": "issue",
+      "title": "[CG-02] Model imports/dependencies as typed edges (depends-on / derived-from) gossiped as deltas",
+      "url": "https://github.com/Knitweb/gither/issues/53",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:code-graph"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:23Z",
+      "updated_at": "2026-12-18T02:12:45Z"
+    },
+    {
+      "key": "Knitweb/gither#57",
+      "repo": "Knitweb/gither",
+      "number": 57,
+      "kind": "issue",
+      "title": "[CG-06] Gossip code-graph deltas P2P with multiproof verification",
+      "url": "https://github.com/Knitweb/gither/issues/57",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:code-graph"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:37Z",
+      "updated_at": "2026-06-22T06:39:37Z"
+    },
+    {
+      "key": "Knitweb/gither#58",
+      "repo": "Knitweb/gither",
+      "number": 58,
+      "kind": "issue",
+      "title": "[CG-07] Attribute ownership: every code-atom carries its author's pairwise DID",
+      "url": "https://github.com/Knitweb/gither/issues/58",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:code-graph"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:41Z",
+      "updated_at": "2026-06-22T06:39:41Z"
+    },
+    {
+      "key": "Knitweb/gither#61",
+      "repo": "Knitweb/gither",
+      "number": 61,
+      "kind": "issue",
+      "title": "[CG-09] Light-client code-graph queries: fetch atoms on demand, never hold the full graph",
+      "url": "https://github.com/Knitweb/gither/issues/61",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:code-graph"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:48Z",
+      "updated_at": "2026-06-22T06:39:48Z"
+    },
+    {
+      "key": "Knitweb/gither#63",
+      "repo": "Knitweb/gither",
+      "number": 63,
+      "kind": "issue",
+      "title": "[CG-11] Cross-peer federated code graph: febuz + fillslava forges merge by BFT quorum",
+      "url": "https://github.com/Knitweb/gither/issues/63",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P1",
+        "epic:federation"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:39:56Z",
+      "updated_at": "2026-06-22T06:39:56Z"
+    },
+    {
+      "key": "Knitweb/gither#64",
+      "repo": "Knitweb/gither",
+      "number": 64,
+      "kind": "issue",
+      "title": "[CG-12] Replace the JSON cache with a content-addressed Braid/Fiber store",
+      "url": "https://github.com/Knitweb/gither/issues/64",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P2",
+        "epic:code-graph"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:40:00Z",
+      "updated_at": "2026-06-22T06:40:00Z"
+    },
+    {
+      "key": "Knitweb/gither#65",
+      "repo": "Knitweb/gither",
+      "number": 65,
+      "kind": "issue",
+      "title": "[CG-13] Crypto-agile atom hashing/signing that tracks the secp256k1 -> PQC SHA2 dynamic transition",
+      "url": "https://github.com/Knitweb/gither/issues/65",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P0",
+        "epic:identity"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:40:03Z",
+      "updated_at": "2026-06-22T06:40:03Z"
+    },
+    {
+      "key": "Knitweb/gither#66",
+      "repo": "Knitweb/gither",
+      "number": 66,
+      "kind": "issue",
+      "title": "[CG-14] GitNexus/codegraph import adapter: ingest an existing code-graph JSON into the P2P graph",
+      "url": "https://github.com/Knitweb/gither/issues/66",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P2",
+        "epic:code-graph"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:40:07Z",
+      "updated_at": "2026-06-22T06:40:07Z"
+    },
+    {
+      "key": "Knitweb/gither#67",
+      "repo": "Knitweb/gither",
+      "number": 67,
+      "kind": "issue",
+      "title": "[CG-15] 3D code-graph viewer over the P2P atoms (Begrippen/Familie-style)",
+      "url": "https://github.com/Knitweb/gither/issues/67",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P2",
+        "epic:knowledge"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-22T06:40:10Z",
+      "updated_at": "2026-06-22T06:40:10Z"
+    },
+    {
+      "key": "Knitweb/knitweb.github.io#1",
+      "repo": "Knitweb/knitweb.github.io",
+      "number": 1,
+      "kind": "issue",
+      "title": "Role-driven feature backlog — from the 100-professions field guide",
+      "url": "https://github.com/Knitweb/knitweb.github.io/issues/1",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T20:30:22Z",
+      "updated_at": "2026-06-21T20:30:22Z"
+    },
+    {
+      "key": "Knitweb/monitor#1",
+      "repo": "Knitweb/monitor",
+      "number": 1,
+      "kind": "issue",
+      "title": "MONITOR-as-product: locally-verifiable trust dashboards",
+      "url": "https://github.com/Knitweb/monitor/issues/1",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "phase:P1",
+        "roadmap:top10"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 4,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-21T05:33:34Z",
+      "updated_at": "2026-06-21T05:33:34Z"
+    },
+    {
+      "key": "Knitweb/monitor#4",
+      "repo": "Knitweb/monitor",
+      "number": 4,
+      "kind": "issue",
+      "title": "Role-driven feature backlog — from the 100-professions field guide",
+      "url": "https://github.com/Knitweb/monitor/issues/4",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T20:30:15Z",
+      "updated_at": "2026-06-21T20:30:15Z"
+    },
+    {
+      "key": "Knitweb/pulse#60",
+      "repo": "Knitweb/pulse",
+      "number": 60,
+      "kind": "issue",
+      "title": "EPIC: port proven crypto-p2p patterns (libp2p / Bitcoin / devp2p / Kademlia / Nostr) into knitweb",
+      "url": "https://github.com/Knitweb/pulse/issues/60",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Should",
+        "prio:high",
+        "type:p2p"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-19T15:37:19Z",
+      "updated_at": "2026-06-20T07:22:33Z"
+    },
+    {
+      "key": "Knitweb/pulse#109",
+      "repo": "Knitweb/pulse",
+      "number": 109,
+      "kind": "issue",
+      "title": "📋 Epic: The Interpretation Lobe & the Settlement / Mining split (IL-100…IL-120)",
+      "url": "https://github.com/Knitweb/pulse/issues/109",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Should",
+        "coordination",
+        "track-p"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-19T22:48:53Z",
+      "updated_at": "2026-06-20T07:22:35Z"
+    },
+    {
+      "key": "Knitweb/pulse#111",
+      "repo": "Knitweb/pulse",
+      "number": 111,
+      "kind": "issue",
+      "title": "[IL-101] Recursive distill controller (trap 2 — the missing middle)",
+      "url": "https://github.com/Knitweb/pulse/issues/111",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Should",
+        "epic:interpret",
+        "mining",
+        "track-p"
+      ],
+      "status": "todo",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#109",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#110",
+          "target": "closed_or_missing"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 5,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-19T22:49:07Z",
+      "updated_at": "2026-06-20T07:22:38Z"
+    },
+    {
+      "key": "Knitweb/pulse#115",
+      "repo": "Knitweb/pulse",
+      "number": 115,
+      "kind": "issue",
+      "title": "[IL-105] Register distill as a PoUW job class with split verification",
+      "url": "https://github.com/Knitweb/pulse/issues/115",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Should",
+        "epic:pouw",
+        "settlement",
+        "track-p"
+      ],
+      "status": "blocked",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#109",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#110",
+          "target": "closed_or_missing"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#111",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#112",
+          "target": "closed_or_missing"
+        }
+      ],
+      "blocked_by": [
+        "Knitweb/pulse#111"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 4,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-19T22:49:13Z",
+      "updated_at": "2026-06-20T08:20:06Z"
+    },
+    {
+      "key": "Knitweb/pulse#121",
+      "repo": "Knitweb/pulse",
+      "number": 121,
+      "kind": "issue",
+      "title": "[IL-111] Flywheel feedback: distill outcomes re-weave the Web",
+      "url": "https://github.com/Knitweb/pulse/issues/121",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Could",
+        "epic:reputation",
+        "settlement",
+        "track-p"
+      ],
+      "status": "todo",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#109",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#117",
+          "target": "closed_or_missing"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#120",
+          "target": "closed_or_missing"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 4,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-19T22:49:22Z",
+      "updated_at": "2026-06-20T05:52:55Z"
+    },
+    {
+      "key": "Knitweb/pulse#122",
+      "repo": "Knitweb/pulse",
+      "number": 122,
+      "kind": "issue",
+      "title": "[IL-112] Stage tagging across the pipeline",
+      "url": "https://github.com/Knitweb/pulse/issues/122",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Could",
+        "epic:settlement-mining",
+        "track-p"
+      ],
+      "status": "todo",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#109",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 3,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-19T22:49:23Z",
+      "updated_at": "2026-06-20T05:52:56Z"
+    },
+    {
+      "key": "Knitweb/pulse#123",
+      "repo": "Knitweb/pulse",
+      "number": 123,
+      "kind": "issue",
+      "title": "[IL-113] Enforce the mining → settlement crossing contract",
+      "url": "https://github.com/Knitweb/pulse/issues/123",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Should",
+        "epic:settlement-mining",
+        "settlement",
+        "track-p"
+      ],
+      "status": "blocked",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#109",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#122",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [
+        "Knitweb/pulse#122"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 3,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-19T22:49:25Z",
+      "updated_at": "2026-06-20T07:22:42Z"
+    },
+    {
+      "key": "Knitweb/pulse#124",
+      "repo": "Knitweb/pulse",
+      "number": 124,
+      "kind": "issue",
+      "title": "[IL-114] Off-wire mining producers: wrap the ML stack as spiders",
+      "url": "https://github.com/Knitweb/pulse/issues/124",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Could",
+        "epic:settlement-mining",
+        "mining",
+        "settlement",
+        "track-p"
+      ],
+      "status": "blocked",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#109",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#123",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [
+        "Knitweb/pulse#123"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 4,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-19T22:49:26Z",
+      "updated_at": "2026-06-20T05:52:57Z"
+    },
+    {
+      "key": "Knitweb/pulse#125",
+      "repo": "Knitweb/pulse",
+      "number": 125,
+      "kind": "issue",
+      "title": "[IL-115] One boundary: settlement = partial-replication = PII",
+      "url": "https://github.com/Knitweb/pulse/issues/125",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Should",
+        "epic:settlement-mining",
+        "settlement",
+        "track-p"
+      ],
+      "status": "blocked",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#109",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#122",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#123",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [
+        "Knitweb/pulse#122",
+        "Knitweb/pulse#123"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 3,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-19T22:49:28Z",
+      "updated_at": "2026-06-20T07:22:44Z"
+    },
+    {
+      "key": "Knitweb/pulse#126",
+      "repo": "Knitweb/pulse",
+      "number": 126,
+      "kind": "issue",
+      "title": "[IL-116] Pluggable trap-1 backend (working-memory only)",
+      "url": "https://github.com/Knitweb/pulse/issues/126",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Could",
+        "epic:backends",
+        "mining",
+        "settlement",
+        "track-p"
+      ],
+      "status": "todo",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#109",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#110",
+          "target": "closed_or_missing"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 4,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-19T22:49:29Z",
+      "updated_at": "2026-06-20T07:22:50Z"
+    },
+    {
+      "key": "Knitweb/pulse#127",
+      "repo": "Knitweb/pulse",
+      "number": 127,
+      "kind": "issue",
+      "title": "[IL-117] STM/LTM tiering with signed-intent promotion",
+      "url": "https://github.com/Knitweb/pulse/issues/127",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Could",
+        "epic:backends",
+        "settlement",
+        "track-p"
+      ],
+      "status": "blocked",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#109",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#111",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [
+        "Knitweb/pulse#111"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 3,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-19T22:49:31Z",
+      "updated_at": "2026-06-20T05:53:00Z"
+    },
+    {
+      "key": "Knitweb/pulse#130",
+      "repo": "Knitweb/pulse",
+      "number": 130,
+      "kind": "issue",
+      "title": "[IL-120] Durable anchor binding, ephemeral recognition events",
+      "url": "https://github.com/Knitweb/pulse/issues/130",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "MoSCoW: Could",
+        "epic:edge",
+        "mining",
+        "settlement",
+        "track-p"
+      ],
+      "status": "blocked",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#109",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#125",
+          "target": "open"
+        },
+        {
+          "type": "blocked_by",
+          "to": "Knitweb/pulse#128",
+          "target": "closed_or_missing"
+        }
+      ],
+      "blocked_by": [
+        "Knitweb/pulse#125"
+      ],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 3,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-19T22:49:35Z",
+      "updated_at": "2026-06-20T05:53:03Z"
+    },
+    {
+      "key": "Knitweb/pulse#210",
+      "repo": "Knitweb/pulse",
+      "number": 210,
+      "kind": "issue",
+      "title": "CID-stability sign-off for the molgang chemistry record schema",
+      "url": "https://github.com/Knitweb/pulse/issues/210",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "phase:P0",
+        "roadmap:top10"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 4,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-21T05:33:28Z",
+      "updated_at": "2026-06-21T05:33:28Z"
+    },
+    {
+      "key": "Knitweb/pulse#212",
+      "repo": "Knitweb/pulse",
+      "number": 212,
+      "kind": "issue",
+      "title": "Self-distributing code channel: fabric.codechannel (CIDv1 dapp bootstrap)",
+      "url": "https://github.com/Knitweb/pulse/issues/212",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "phase:P1",
+        "roadmap:top10"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 4,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-21T05:33:31Z",
+      "updated_at": "2026-06-21T05:33:31Z"
+    },
+    {
+      "key": "Knitweb/pulse#213",
+      "repo": "Knitweb/pulse",
+      "number": 213,
+      "kind": "issue",
+      "title": "molgang → top-10 dapp: development roadmap (from the 50-page plan)",
+      "url": "https://github.com/Knitweb/pulse/issues/213",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "roadmap:top10"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 15,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-21T05:35:00Z",
+      "updated_at": "2026-06-21T05:35:00Z"
+    },
+    {
+      "key": "Knitweb/pulse#270",
+      "repo": "Knitweb/pulse",
+      "number": 270,
+      "kind": "issue",
+      "title": "feat(agents): autonomous domain-expert analyst ring — 24/7 server node",
+      "url": "https://github.com/Knitweb/pulse/issues/270",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "enhancement",
+        "track-p"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 6,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-23T21:18:17Z",
+      "updated_at": "2026-06-23T21:18:17Z"
+    },
+    {
+      "key": "Knitweb/pulse#271",
+      "repo": "Knitweb/pulse",
+      "number": 271,
+      "kind": "issue",
+      "title": "feat(infra): local Ollama/Llama-70B endpoint integration for agent-loop inference",
+      "url": "https://github.com/Knitweb/pulse/issues/271",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "enhancement",
+        "track-p"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 5,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-23T21:18:48Z",
+      "updated_at": "2026-06-23T21:18:48Z"
+    },
+    {
+      "key": "Knitweb/pulse#272",
+      "repo": "Knitweb/pulse",
+      "number": 272,
+      "kind": "issue",
+      "title": "infra: Numerai Tournament inference pipeline — autonomous daily submission",
+      "url": "https://github.com/Knitweb/pulse/issues/272",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "enhancement"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 5,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-23T21:19:23Z",
+      "updated_at": "2026-06-23T21:19:23Z"
+    },
+    {
+      "key": "Knitweb/pulse#312",
+      "repo": "Knitweb/pulse",
+      "number": 312,
+      "kind": "issue",
+      "title": "[WNW] Vank mesh orderbook",
+      "url": "https://github.com/Knitweb/pulse/issues/312",
+      "owners": [],
+      "priority": null,
+      "labels": [
+        "P2",
+        "wnw"
+      ],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 6,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-06-30T17:20:27Z",
+      "updated_at": "2026-06-30T17:20:27Z"
+    },
+    {
+      "key": "Knitweb/pulse#400",
+      "repo": "Knitweb/pulse",
+      "number": 400,
+      "kind": "issue",
+      "title": "Epic: protocol maturity roadmap (spec, finality, conformance, devnet, fuzzing, API)",
+      "url": "https://github.com/Knitweb/pulse/issues/400",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "in_progress",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": true,
+        "items": 12,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": [
+          "Knitweb/pulse#446",
+          "Knitweb/pulse#449",
+          "Knitweb/pulse#450"
+        ]
+      },
+      "gaps": [
+        "owner",
+        "priority"
+      ],
+      "created_at": "2026-12-18T10:43:01Z",
+      "updated_at": "2026-12-18T10:49:18Z"
+    },
+    {
+      "key": "Knitweb/pulse#410",
+      "repo": "Knitweb/pulse",
+      "number": 410,
+      "kind": "issue",
+      "title": "Verifiable issuance and one witness set per PLS web (R2, from #401, after #403)",
+      "url": "https://github.com/Knitweb/pulse/issues/410",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "in_progress",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#400",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": [
+          "Knitweb/pulse#450"
+        ]
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-12-18T11:12:58Z",
+      "updated_at": "2026-12-18T13:59:06Z"
+    },
+    {
+      "key": "Knitweb/pulse#412",
+      "repo": "Knitweb/pulse",
+      "number": 412,
+      "kind": "issue",
+      "title": "Paid and bonded attesters (R4, from #401)",
+      "url": "https://github.com/Knitweb/pulse/issues/412",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "todo",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#400",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-12-18T11:13:01Z",
+      "updated_at": "2026-12-18T13:50:51Z"
+    },
+    {
+      "key": "Knitweb/pulse#414",
+      "repo": "Knitweb/pulse",
+      "number": 414,
+      "kind": "issue",
+      "title": "Burn on exposure and PLS mint authority are not implemented (from #401)",
+      "url": "https://github.com/Knitweb/pulse/issues/414",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "todo",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#400",
+          "target": "open"
+        },
+        {
+          "type": "depends_on",
+          "to": "Knitweb/pulse#403",
+          "target": "closed_or_missing"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-12-18T11:13:03Z",
+      "updated_at": "2026-12-18T11:13:03Z"
+    },
+    {
+      "key": "Knitweb/pulse#431",
+      "repo": "Knitweb/pulse",
+      "number": 431,
+      "kind": "issue",
+      "title": "Grinding-resistant assignment seed for cooperative verification (part of #400)",
+      "url": "https://github.com/Knitweb/pulse/issues/431",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "in_progress",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#400",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": [
+          "Knitweb/pulse#438"
+        ]
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-12-18T13:08:10Z",
+      "updated_at": "2026-12-18T13:36:25Z"
+    },
+    {
+      "key": "Knitweb/pulse#438",
+      "repo": "Knitweb/pulse",
+      "number": 438,
+      "kind": "pull_request",
+      "title": "Grinding-resistant assignment seed: a commit-reveal beacon (#431)",
+      "url": "https://github.com/Knitweb/pulse/pull/438",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "ready_for_release",
+      "dependencies": [
+        {
+          "type": "fixes",
+          "to": "Knitweb/pulse#431",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [],
+      "created_at": "2026-12-18T13:36:23Z",
+      "updated_at": "2026-12-18T14:25:25Z",
+      "draft": false,
+      "review_decision": null,
+      "checks": "SUCCESS",
+      "mergeable": "MERGEABLE"
+    },
+    {
+      "key": "Knitweb/pulse#440",
+      "repo": "Knitweb/pulse",
+      "number": 440,
+      "kind": "issue",
+      "title": "Turn on the cooperative-verification beacon in the fabric (part of #400)",
+      "url": "https://github.com/Knitweb/pulse/issues/440",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "in_progress",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#400",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": [
+          "Knitweb/pulse#449"
+        ]
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-12-18T13:46:22Z",
+      "updated_at": "2026-12-18T14:26:13Z"
+    },
+    {
+      "key": "Knitweb/pulse#443",
+      "repo": "Knitweb/pulse",
+      "number": 443,
+      "kind": "issue",
+      "title": "Identity proofs: verify once per peer session, not per request",
+      "url": "https://github.com/Knitweb/pulse/issues/443",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "in_progress",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#400",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": [
+          "Knitweb/pulse#446"
+        ]
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-12-18T13:54:31Z",
+      "updated_at": "2026-12-18T14:04:51Z"
+    },
+    {
+      "key": "Knitweb/pulse#446",
+      "repo": "Knitweb/pulse",
+      "number": 446,
+      "kind": "pull_request",
+      "title": "Identity proofs: verify once per peer session, not per request (#443)",
+      "url": "https://github.com/Knitweb/pulse/pull/446",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "ready_for_release",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#400",
+          "target": "open"
+        },
+        {
+          "type": "fixes",
+          "to": "Knitweb/pulse#443",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [],
+      "created_at": "2026-12-18T14:04:49Z",
+      "updated_at": "2026-12-18T14:26:18Z",
+      "draft": false,
+      "review_decision": null,
+      "checks": "SUCCESS",
+      "mergeable": "MERGEABLE"
+    },
+    {
+      "key": "Knitweb/pulse#447",
+      "repo": "Knitweb/pulse",
+      "number": 447,
+      "kind": "issue",
+      "title": "Catch-up from peers: finalised checkpoints after a restart, and issuance credits a witness missed",
+      "url": "https://github.com/Knitweb/pulse/issues/447",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "in_progress",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#400",
+          "target": "open"
+        },
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#410",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": [
+          "Knitweb/pulse#450"
+        ]
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-12-18T14:18:04Z",
+      "updated_at": "2026-12-18T14:26:46Z"
+    },
+    {
+      "key": "Knitweb/pulse#448",
+      "repo": "Knitweb/pulse",
+      "number": 448,
+      "kind": "issue",
+      "title": "Sampled re-execution of work units; a false units claim becomes false-work evidence",
+      "url": "https://github.com/Knitweb/pulse/issues/448",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "todo",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#412",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-12-18T14:18:05Z",
+      "updated_at": "2026-12-18T14:18:05Z"
+    },
+    {
+      "key": "Knitweb/pulse#449",
+      "repo": "Knitweb/pulse",
+      "number": 449,
+      "kind": "pull_request",
+      "title": "The beacon in the running fabric, with a reveal threshold (#440)",
+      "url": "https://github.com/Knitweb/pulse/pull/449",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "blocked",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#400",
+          "target": "open"
+        },
+        {
+          "type": "depends_on",
+          "to": "Knitweb/pulse#438",
+          "target": "open"
+        },
+        {
+          "type": "fixes",
+          "to": "Knitweb/pulse#440",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [
+        "Knitweb/pulse#438"
+      ],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [],
+      "created_at": "2026-12-18T14:26:12Z",
+      "updated_at": "2026-12-18T14:34:33Z",
+      "draft": false,
+      "review_decision": null,
+      "checks": "PENDING",
+      "mergeable": "MERGEABLE"
+    },
+    {
+      "key": "Knitweb/pulse#450",
+      "repo": "Knitweb/pulse",
+      "number": 450,
+      "kind": "pull_request",
+      "title": "Catch-up from peers: finalised checkpoints after a restart, credits a witness missed (#447)",
+      "url": "https://github.com/Knitweb/pulse/pull/450",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "ready_for_release",
+      "dependencies": [
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#400",
+          "target": "open"
+        },
+        {
+          "type": "part_of",
+          "to": "Knitweb/pulse#410",
+          "target": "open"
+        },
+        {
+          "type": "fixes",
+          "to": "Knitweb/pulse#447",
+          "target": "open"
+        }
+      ],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [],
+      "created_at": "2026-12-18T14:26:42Z",
+      "updated_at": "2026-12-18T14:26:49Z",
+      "draft": false,
+      "review_decision": null,
+      "checks": "SUCCESS",
+      "mergeable": "MERGEABLE"
+    },
+    {
+      "key": "Knitweb/pulse#451",
+      "repo": "Knitweb/pulse",
+      "number": 451,
+      "kind": "issue",
+      "title": "Vein interop tests are skipped in CI and fail with knitweb_vein 0.1.1",
+      "url": "https://github.com/Knitweb/pulse/issues/451",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-12-18T14:33:24Z",
+      "updated_at": "2026-12-18T14:33:24Z"
+    },
+    {
+      "key": "Knitweb/vank#1",
+      "repo": "Knitweb/vank",
+      "number": 1,
+      "kind": "issue",
+      "title": "Role-driven feature backlog — from the 100-professions field guide",
+      "url": "https://github.com/Knitweb/vank/issues/1",
+      "owners": [],
+      "priority": null,
+      "labels": [],
+      "status": "todo",
+      "dependencies": [],
+      "blocked_by": [],
+      "acceptance_criteria": {
+        "present": false,
+        "items": 0,
+        "checked": 0
+      },
+      "evidence": {
+        "required": false,
+        "supplied_by": [],
+        "linked_pull_requests": []
+      },
+      "gaps": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ],
+      "created_at": "2026-06-21T20:30:16Z",
+      "updated_at": "2026-06-21T20:30:16Z"
+    }
+  ],
+  "edges": [
+    {
+      "from": "Knitweb/pulse#111",
+      "to": "Knitweb/pulse#109",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#111",
+      "to": "Knitweb/pulse#110",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "Knitweb/pulse#115",
+      "to": "Knitweb/pulse#109",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#115",
+      "to": "Knitweb/pulse#110",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "Knitweb/pulse#115",
+      "to": "Knitweb/pulse#111",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#115",
+      "to": "Knitweb/pulse#112",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "Knitweb/pulse#121",
+      "to": "Knitweb/pulse#109",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#121",
+      "to": "Knitweb/pulse#117",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "Knitweb/pulse#121",
+      "to": "Knitweb/pulse#120",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "Knitweb/pulse#122",
+      "to": "Knitweb/pulse#109",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#123",
+      "to": "Knitweb/pulse#109",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#123",
+      "to": "Knitweb/pulse#122",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#124",
+      "to": "Knitweb/pulse#109",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#124",
+      "to": "Knitweb/pulse#123",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#125",
+      "to": "Knitweb/pulse#109",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#125",
+      "to": "Knitweb/pulse#122",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#125",
+      "to": "Knitweb/pulse#123",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#126",
+      "to": "Knitweb/pulse#109",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#126",
+      "to": "Knitweb/pulse#110",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "Knitweb/pulse#127",
+      "to": "Knitweb/pulse#109",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#127",
+      "to": "Knitweb/pulse#111",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#130",
+      "to": "Knitweb/pulse#109",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#130",
+      "to": "Knitweb/pulse#125",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#130",
+      "to": "Knitweb/pulse#128",
+      "type": "blocked_by",
+      "cross_repo": false,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "Knitweb/pulse#410",
+      "to": "Knitweb/pulse#400",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#412",
+      "to": "Knitweb/pulse#400",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#414",
+      "to": "Knitweb/pulse#400",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#414",
+      "to": "Knitweb/pulse#403",
+      "type": "depends_on",
+      "cross_repo": false,
+      "target": "closed_or_missing"
+    },
+    {
+      "from": "Knitweb/pulse#431",
+      "to": "Knitweb/pulse#400",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#438",
+      "to": "Knitweb/pulse#431",
+      "type": "fixes",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#440",
+      "to": "Knitweb/pulse#400",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#443",
+      "to": "Knitweb/pulse#400",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#446",
+      "to": "Knitweb/pulse#400",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#446",
+      "to": "Knitweb/pulse#443",
+      "type": "fixes",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#447",
+      "to": "Knitweb/pulse#400",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#447",
+      "to": "Knitweb/pulse#410",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#448",
+      "to": "Knitweb/pulse#412",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#449",
+      "to": "Knitweb/pulse#400",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#449",
+      "to": "Knitweb/pulse#438",
+      "type": "depends_on",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#449",
+      "to": "Knitweb/pulse#440",
+      "type": "fixes",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#450",
+      "to": "Knitweb/pulse#400",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#450",
+      "to": "Knitweb/pulse#410",
+      "type": "part_of",
+      "cross_repo": false,
+      "target": "open"
+    },
+    {
+      "from": "Knitweb/pulse#450",
+      "to": "Knitweb/pulse#447",
+      "type": "fixes",
+      "cross_repo": false,
+      "target": "open"
+    }
+  ],
+  "groups": {
+    "by_repo": {
+      "Knitweb/bt": [
+        "Knitweb/bt#1",
+        "Knitweb/bt#74",
+        "Knitweb/bt#116"
+      ],
+      "Knitweb/control-plane": [
+        "Knitweb/control-plane#7",
+        "Knitweb/control-plane#8",
+        "Knitweb/control-plane#9",
+        "Knitweb/control-plane#11",
+        "Knitweb/control-plane#12",
+        "Knitweb/control-plane#14"
+      ],
+      "Knitweb/docs": [
+        "Knitweb/docs#1"
+      ],
+      "Knitweb/gither": [
+        "Knitweb/gither#1",
+        "Knitweb/gither#3",
+        "Knitweb/gither#4",
+        "Knitweb/gither#5",
+        "Knitweb/gither#6",
+        "Knitweb/gither#7",
+        "Knitweb/gither#9",
+        "Knitweb/gither#10",
+        "Knitweb/gither#11",
+        "Knitweb/gither#12",
+        "Knitweb/gither#13",
+        "Knitweb/gither#14",
+        "Knitweb/gither#15",
+        "Knitweb/gither#16",
+        "Knitweb/gither#17",
+        "Knitweb/gither#18",
+        "Knitweb/gither#21",
+        "Knitweb/gither#23",
+        "Knitweb/gither#24",
+        "Knitweb/gither#25",
+        "Knitweb/gither#26",
+        "Knitweb/gither#27",
+        "Knitweb/gither#28",
+        "Knitweb/gither#29",
+        "Knitweb/gither#30",
+        "Knitweb/gither#31",
+        "Knitweb/gither#32",
+        "Knitweb/gither#33",
+        "Knitweb/gither#34",
+        "Knitweb/gither#35",
+        "Knitweb/gither#36",
+        "Knitweb/gither#37",
+        "Knitweb/gither#38",
+        "Knitweb/gither#39",
+        "Knitweb/gither#40",
+        "Knitweb/gither#41",
+        "Knitweb/gither#42",
+        "Knitweb/gither#43",
+        "Knitweb/gither#44",
+        "Knitweb/gither#45",
+        "Knitweb/gither#46",
+        "Knitweb/gither#47",
+        "Knitweb/gither#48",
+        "Knitweb/gither#49",
+        "Knitweb/gither#50",
+        "Knitweb/gither#51",
+        "Knitweb/gither#52",
+        "Knitweb/gither#53",
+        "Knitweb/gither#57",
+        "Knitweb/gither#58",
+        "Knitweb/gither#61",
+        "Knitweb/gither#63",
+        "Knitweb/gither#64",
+        "Knitweb/gither#65",
+        "Knitweb/gither#66",
+        "Knitweb/gither#67"
+      ],
+      "Knitweb/knitweb.github.io": [
+        "Knitweb/knitweb.github.io#1"
+      ],
+      "Knitweb/monitor": [
+        "Knitweb/monitor#1",
+        "Knitweb/monitor#4"
+      ],
+      "Knitweb/pulse": [
+        "Knitweb/pulse#60",
+        "Knitweb/pulse#109",
+        "Knitweb/pulse#111",
+        "Knitweb/pulse#115",
+        "Knitweb/pulse#121",
+        "Knitweb/pulse#122",
+        "Knitweb/pulse#123",
+        "Knitweb/pulse#124",
+        "Knitweb/pulse#125",
+        "Knitweb/pulse#126",
+        "Knitweb/pulse#127",
+        "Knitweb/pulse#130",
+        "Knitweb/pulse#210",
+        "Knitweb/pulse#212",
+        "Knitweb/pulse#213",
+        "Knitweb/pulse#270",
+        "Knitweb/pulse#271",
+        "Knitweb/pulse#272",
+        "Knitweb/pulse#312",
+        "Knitweb/pulse#400",
+        "Knitweb/pulse#410",
+        "Knitweb/pulse#412",
+        "Knitweb/pulse#414",
+        "Knitweb/pulse#431",
+        "Knitweb/pulse#438",
+        "Knitweb/pulse#440",
+        "Knitweb/pulse#443",
+        "Knitweb/pulse#446",
+        "Knitweb/pulse#447",
+        "Knitweb/pulse#448",
+        "Knitweb/pulse#449",
+        "Knitweb/pulse#450",
+        "Knitweb/pulse#451"
+      ],
+      "Knitweb/vank": [
+        "Knitweb/vank#1"
+      ]
+    },
+    "by_label": {
+      "area": {
+        "(none)": [
+          "Knitweb/bt#1",
+          "Knitweb/bt#74",
+          "Knitweb/bt#116",
+          "Knitweb/docs#1",
+          "Knitweb/gither#1",
+          "Knitweb/gither#3",
+          "Knitweb/gither#4",
+          "Knitweb/gither#5",
+          "Knitweb/gither#6",
+          "Knitweb/gither#7",
+          "Knitweb/gither#9",
+          "Knitweb/gither#10",
+          "Knitweb/gither#11",
+          "Knitweb/gither#12",
+          "Knitweb/gither#13",
+          "Knitweb/gither#14",
+          "Knitweb/gither#15",
+          "Knitweb/gither#16",
+          "Knitweb/gither#17",
+          "Knitweb/gither#18",
+          "Knitweb/gither#21",
+          "Knitweb/gither#23",
+          "Knitweb/gither#24",
+          "Knitweb/gither#25",
+          "Knitweb/gither#26",
+          "Knitweb/gither#27",
+          "Knitweb/gither#28",
+          "Knitweb/gither#29",
+          "Knitweb/gither#30",
+          "Knitweb/gither#31",
+          "Knitweb/gither#32",
+          "Knitweb/gither#33",
+          "Knitweb/gither#34",
+          "Knitweb/gither#35",
+          "Knitweb/gither#36",
+          "Knitweb/gither#37",
+          "Knitweb/gither#38",
+          "Knitweb/gither#39",
+          "Knitweb/gither#40",
+          "Knitweb/gither#41",
+          "Knitweb/gither#42",
+          "Knitweb/gither#43",
+          "Knitweb/gither#44",
+          "Knitweb/gither#45",
+          "Knitweb/gither#46",
+          "Knitweb/gither#47",
+          "Knitweb/gither#48",
+          "Knitweb/gither#49",
+          "Knitweb/gither#50",
+          "Knitweb/gither#51",
+          "Knitweb/gither#52",
+          "Knitweb/gither#53",
+          "Knitweb/gither#57",
+          "Knitweb/gither#58",
+          "Knitweb/gither#61",
+          "Knitweb/gither#63",
+          "Knitweb/gither#64",
+          "Knitweb/gither#65",
+          "Knitweb/gither#66",
+          "Knitweb/gither#67",
+          "Knitweb/knitweb.github.io#1",
+          "Knitweb/monitor#1",
+          "Knitweb/monitor#4",
+          "Knitweb/pulse#60",
+          "Knitweb/pulse#109",
+          "Knitweb/pulse#111",
+          "Knitweb/pulse#115",
+          "Knitweb/pulse#121",
+          "Knitweb/pulse#122",
+          "Knitweb/pulse#123",
+          "Knitweb/pulse#124",
+          "Knitweb/pulse#125",
+          "Knitweb/pulse#126",
+          "Knitweb/pulse#127",
+          "Knitweb/pulse#130",
+          "Knitweb/pulse#210",
+          "Knitweb/pulse#212",
+          "Knitweb/pulse#213",
+          "Knitweb/pulse#270",
+          "Knitweb/pulse#271",
+          "Knitweb/pulse#272",
+          "Knitweb/pulse#312",
+          "Knitweb/pulse#400",
+          "Knitweb/pulse#410",
+          "Knitweb/pulse#412",
+          "Knitweb/pulse#414",
+          "Knitweb/pulse#431",
+          "Knitweb/pulse#438",
+          "Knitweb/pulse#440",
+          "Knitweb/pulse#443",
+          "Knitweb/pulse#446",
+          "Knitweb/pulse#447",
+          "Knitweb/pulse#448",
+          "Knitweb/pulse#449",
+          "Knitweb/pulse#450",
+          "Knitweb/pulse#451",
+          "Knitweb/vank#1"
+        ],
+        "contracts": [
+          "Knitweb/control-plane#7"
+        ],
+        "github": [
+          "Knitweb/control-plane#9"
+        ],
+        "integrations": [
+          "Knitweb/control-plane#11",
+          "Knitweb/control-plane#12"
+        ],
+        "security": [
+          "Knitweb/control-plane#8",
+          "Knitweb/control-plane#14"
+        ]
+      },
+      "epic": {
+        "(none)": [
+          "Knitweb/bt#1",
+          "Knitweb/control-plane#7",
+          "Knitweb/control-plane#8",
+          "Knitweb/control-plane#9",
+          "Knitweb/control-plane#11",
+          "Knitweb/control-plane#12",
+          "Knitweb/control-plane#14",
+          "Knitweb/docs#1",
+          "Knitweb/gither#1",
+          "Knitweb/gither#3",
+          "Knitweb/gither#4",
+          "Knitweb/gither#5",
+          "Knitweb/gither#6",
+          "Knitweb/gither#7",
+          "Knitweb/gither#9",
+          "Knitweb/gither#10",
+          "Knitweb/gither#11",
+          "Knitweb/gither#12",
+          "Knitweb/gither#13",
+          "Knitweb/gither#14",
+          "Knitweb/gither#15",
+          "Knitweb/gither#16",
+          "Knitweb/gither#17",
+          "Knitweb/gither#18",
+          "Knitweb/gither#21",
+          "Knitweb/gither#23",
+          "Knitweb/gither#24",
+          "Knitweb/gither#25",
+          "Knitweb/gither#26",
+          "Knitweb/gither#27",
+          "Knitweb/gither#28",
+          "Knitweb/knitweb.github.io#1",
+          "Knitweb/monitor#1",
+          "Knitweb/monitor#4",
+          "Knitweb/pulse#60",
+          "Knitweb/pulse#109",
+          "Knitweb/pulse#210",
+          "Knitweb/pulse#212",
+          "Knitweb/pulse#213",
+          "Knitweb/pulse#270",
+          "Knitweb/pulse#271",
+          "Knitweb/pulse#272",
+          "Knitweb/pulse#312",
+          "Knitweb/pulse#400",
+          "Knitweb/pulse#410",
+          "Knitweb/pulse#412",
+          "Knitweb/pulse#414",
+          "Knitweb/pulse#431",
+          "Knitweb/pulse#438",
+          "Knitweb/pulse#440",
+          "Knitweb/pulse#443",
+          "Knitweb/pulse#446",
+          "Knitweb/pulse#447",
+          "Knitweb/pulse#448",
+          "Knitweb/pulse#449",
+          "Knitweb/pulse#450",
+          "Knitweb/pulse#451",
+          "Knitweb/vank#1"
+        ],
+        "backends": [
+          "Knitweb/pulse#126",
+          "Knitweb/pulse#127"
+        ],
+        "code-graph": [
+          "Knitweb/gither#52",
+          "Knitweb/gither#53",
+          "Knitweb/gither#57",
+          "Knitweb/gither#58",
+          "Knitweb/gither#61",
+          "Knitweb/gither#64",
+          "Knitweb/gither#66"
+        ],
+        "edge": [
+          "Knitweb/pulse#130"
+        ],
+        "fabric": [
+          "Knitweb/gither#29",
+          "Knitweb/gither#31"
+        ],
+        "federation": [
+          "Knitweb/gither#30",
+          "Knitweb/gither#63"
+        ],
+        "gither": [
+          "Knitweb/gither#32",
+          "Knitweb/gither#33",
+          "Knitweb/gither#34",
+          "Knitweb/gither#35",
+          "Knitweb/gither#36",
+          "Knitweb/gither#37"
+        ],
+        "governance": [
+          "Knitweb/gither#41",
+          "Knitweb/gither#42"
+        ],
+        "identity": [
+          "Knitweb/gither#46",
+          "Knitweb/gither#47",
+          "Knitweb/gither#48",
+          "Knitweb/gither#65"
+        ],
+        "interpret": [
+          "Knitweb/pulse#111"
+        ],
+        "knowledge": [
+          "Knitweb/gither#43",
+          "Knitweb/gither#44",
+          "Knitweb/gither#45",
+          "Knitweb/gither#67"
+        ],
+        "ops": [
+          "Knitweb/gither#49",
+          "Knitweb/gither#50",
+          "Knitweb/gither#51"
+        ],
+        "p2p-transport-and-mesh": [
+          "Knitweb/bt#74"
+        ],
+        "pouw": [
+          "Knitweb/pulse#115"
+        ],
+        "reputation": [
+          "Knitweb/pulse#121"
+        ],
+        "security-formal-ops-ux-docs": [
+          "Knitweb/bt#116"
+        ],
+        "settlement": [
+          "Knitweb/gither#38",
+          "Knitweb/gither#39",
+          "Knitweb/gither#40"
+        ],
+        "settlement-mining": [
+          "Knitweb/pulse#122",
+          "Knitweb/pulse#123",
+          "Knitweb/pulse#124",
+          "Knitweb/pulse#125"
+        ]
+      },
+      "evidence": {
+        "required": [
+          "Knitweb/control-plane#7",
+          "Knitweb/control-plane#8",
+          "Knitweb/control-plane#9",
+          "Knitweb/control-plane#11",
+          "Knitweb/control-plane#12",
+          "Knitweb/control-plane#14"
+        ]
+      },
+      "kind": {
+        "integration": [
+          "Knitweb/control-plane#7",
+          "Knitweb/control-plane#9",
+          "Knitweb/control-plane#11",
+          "Knitweb/control-plane#12"
+        ],
+        "security": [
+          "Knitweb/control-plane#8",
+          "Knitweb/control-plane#14"
+        ]
+      },
+      "moscow": {
+        "Could": [
+          "Knitweb/pulse#121",
+          "Knitweb/pulse#122",
+          "Knitweb/pulse#124",
+          "Knitweb/pulse#126",
+          "Knitweb/pulse#127",
+          "Knitweb/pulse#130"
+        ],
+        "Should": [
+          "Knitweb/pulse#60",
+          "Knitweb/pulse#109",
+          "Knitweb/pulse#111",
+          "Knitweb/pulse#115",
+          "Knitweb/pulse#123",
+          "Knitweb/pulse#125"
+        ]
+      },
+      "other": {
+        "cli": [
+          "Knitweb/gither#9"
+        ],
+        "commercial": [
+          "Knitweb/gither#21",
+          "Knitweb/gither#23",
+          "Knitweb/gither#24",
+          "Knitweb/gither#25",
+          "Knitweb/gither#26",
+          "Knitweb/gither#27",
+          "Knitweb/gither#28"
+        ],
+        "coordination": [
+          "Knitweb/pulse#109"
+        ],
+        "crdt": [
+          "Knitweb/gither#4",
+          "Knitweb/gither#11"
+        ],
+        "documentation": [
+          "Knitweb/gither#18"
+        ],
+        "enhancement": [
+          "Knitweb/pulse#270",
+          "Knitweb/pulse#271",
+          "Knitweb/pulse#272"
+        ],
+        "epic": [
+          "Knitweb/gither#3",
+          "Knitweb/gither#4",
+          "Knitweb/gither#5",
+          "Knitweb/gither#6",
+          "Knitweb/gither#7"
+        ],
+        "faas": [
+          "Knitweb/gither#5",
+          "Knitweb/gither#16"
+        ],
+        "ide": [
+          "Knitweb/gither#6",
+          "Knitweb/gither#13",
+          "Knitweb/gither#14",
+          "Knitweb/gither#15"
+        ],
+        "launch": [
+          "Knitweb/gither#21",
+          "Knitweb/gither#23",
+          "Knitweb/gither#24",
+          "Knitweb/gither#25",
+          "Knitweb/gither#26",
+          "Knitweb/gither#27",
+          "Knitweb/gither#28"
+        ],
+        "mining": [
+          "Knitweb/pulse#111",
+          "Knitweb/pulse#124",
+          "Knitweb/pulse#126",
+          "Knitweb/pulse#130"
+        ],
+        "network": [
+          "Knitweb/gither#3",
+          "Knitweb/gither#10",
+          "Knitweb/gither#12"
+        ],
+        "P0": [
+          "Knitweb/bt#74",
+          "Knitweb/gither#29",
+          "Knitweb/gither#30",
+          "Knitweb/gither#31",
+          "Knitweb/gither#32",
+          "Knitweb/gither#33",
+          "Knitweb/gither#38",
+          "Knitweb/gither#41",
+          "Knitweb/gither#43",
+          "Knitweb/gither#46",
+          "Knitweb/gither#52",
+          "Knitweb/gither#53",
+          "Knitweb/gither#65"
+        ],
+        "P1": [
+          "Knitweb/bt#116",
+          "Knitweb/gither#34",
+          "Knitweb/gither#35",
+          "Knitweb/gither#39",
+          "Knitweb/gither#40",
+          "Knitweb/gither#42",
+          "Knitweb/gither#47",
+          "Knitweb/gither#49",
+          "Knitweb/gither#51",
+          "Knitweb/gither#57",
+          "Knitweb/gither#58",
+          "Knitweb/gither#61",
+          "Knitweb/gither#63"
+        ],
+        "P2": [
+          "Knitweb/gither#36",
+          "Knitweb/gither#37",
+          "Knitweb/gither#44",
+          "Knitweb/gither#45",
+          "Knitweb/gither#50",
+          "Knitweb/gither#64",
+          "Knitweb/gither#66",
+          "Knitweb/gither#67",
+          "Knitweb/pulse#312"
+        ],
+        "P3": [
+          "Knitweb/gither#48"
+        ],
+        "security": [
+          "Knitweb/gither#17"
+        ],
+        "settlement": [
+          "Knitweb/pulse#115",
+          "Knitweb/pulse#121",
+          "Knitweb/pulse#123",
+          "Knitweb/pulse#124",
+          "Knitweb/pulse#125",
+          "Knitweb/pulse#126",
+          "Knitweb/pulse#127",
+          "Knitweb/pulse#130"
+        ],
+        "storage": [
+          "Knitweb/gither#9",
+          "Knitweb/gither#12"
+        ],
+        "track-p": [
+          "Knitweb/pulse#109",
+          "Knitweb/pulse#111",
+          "Knitweb/pulse#115",
+          "Knitweb/pulse#121",
+          "Knitweb/pulse#122",
+          "Knitweb/pulse#123",
+          "Knitweb/pulse#124",
+          "Knitweb/pulse#125",
+          "Knitweb/pulse#126",
+          "Knitweb/pulse#127",
+          "Knitweb/pulse#130",
+          "Knitweb/pulse#270",
+          "Knitweb/pulse#271"
+        ],
+        "wnw": [
+          "Knitweb/pulse#312"
+        ]
+      },
+      "phase": {
+        "P0": [
+          "Knitweb/pulse#210"
+        ],
+        "P1": [
+          "Knitweb/monitor#1",
+          "Knitweb/pulse#212"
+        ]
+      },
+      "prio": {
+        "high": [
+          "Knitweb/pulse#60"
+        ]
+      },
+      "priority": {
+        "(none)": [
+          "Knitweb/bt#1",
+          "Knitweb/bt#74",
+          "Knitweb/bt#116",
+          "Knitweb/docs#1",
+          "Knitweb/gither#1",
+          "Knitweb/gither#3",
+          "Knitweb/gither#4",
+          "Knitweb/gither#5",
+          "Knitweb/gither#6",
+          "Knitweb/gither#7",
+          "Knitweb/gither#9",
+          "Knitweb/gither#10",
+          "Knitweb/gither#11",
+          "Knitweb/gither#12",
+          "Knitweb/gither#13",
+          "Knitweb/gither#14",
+          "Knitweb/gither#15",
+          "Knitweb/gither#16",
+          "Knitweb/gither#17",
+          "Knitweb/gither#18",
+          "Knitweb/gither#21",
+          "Knitweb/gither#23",
+          "Knitweb/gither#24",
+          "Knitweb/gither#25",
+          "Knitweb/gither#26",
+          "Knitweb/gither#27",
+          "Knitweb/gither#28",
+          "Knitweb/gither#29",
+          "Knitweb/gither#30",
+          "Knitweb/gither#31",
+          "Knitweb/gither#32",
+          "Knitweb/gither#33",
+          "Knitweb/gither#34",
+          "Knitweb/gither#35",
+          "Knitweb/gither#36",
+          "Knitweb/gither#37",
+          "Knitweb/gither#38",
+          "Knitweb/gither#39",
+          "Knitweb/gither#40",
+          "Knitweb/gither#41",
+          "Knitweb/gither#42",
+          "Knitweb/gither#43",
+          "Knitweb/gither#44",
+          "Knitweb/gither#45",
+          "Knitweb/gither#46",
+          "Knitweb/gither#47",
+          "Knitweb/gither#48",
+          "Knitweb/gither#49",
+          "Knitweb/gither#50",
+          "Knitweb/gither#51",
+          "Knitweb/gither#52",
+          "Knitweb/gither#53",
+          "Knitweb/gither#57",
+          "Knitweb/gither#58",
+          "Knitweb/gither#61",
+          "Knitweb/gither#63",
+          "Knitweb/gither#64",
+          "Knitweb/gither#65",
+          "Knitweb/gither#66",
+          "Knitweb/gither#67",
+          "Knitweb/knitweb.github.io#1",
+          "Knitweb/monitor#1",
+          "Knitweb/monitor#4",
+          "Knitweb/pulse#60",
+          "Knitweb/pulse#109",
+          "Knitweb/pulse#111",
+          "Knitweb/pulse#115",
+          "Knitweb/pulse#121",
+          "Knitweb/pulse#122",
+          "Knitweb/pulse#123",
+          "Knitweb/pulse#124",
+          "Knitweb/pulse#125",
+          "Knitweb/pulse#126",
+          "Knitweb/pulse#127",
+          "Knitweb/pulse#130",
+          "Knitweb/pulse#210",
+          "Knitweb/pulse#212",
+          "Knitweb/pulse#213",
+          "Knitweb/pulse#270",
+          "Knitweb/pulse#271",
+          "Knitweb/pulse#272",
+          "Knitweb/pulse#312",
+          "Knitweb/pulse#400",
+          "Knitweb/pulse#410",
+          "Knitweb/pulse#412",
+          "Knitweb/pulse#414",
+          "Knitweb/pulse#431",
+          "Knitweb/pulse#438",
+          "Knitweb/pulse#440",
+          "Knitweb/pulse#443",
+          "Knitweb/pulse#446",
+          "Knitweb/pulse#447",
+          "Knitweb/pulse#448",
+          "Knitweb/pulse#449",
+          "Knitweb/pulse#450",
+          "Knitweb/pulse#451",
+          "Knitweb/vank#1"
+        ],
+        "P0": [
+          "Knitweb/control-plane#7",
+          "Knitweb/control-plane#8",
+          "Knitweb/control-plane#11",
+          "Knitweb/control-plane#12",
+          "Knitweb/control-plane#14"
+        ],
+        "P1": [
+          "Knitweb/control-plane#9"
+        ]
+      },
+      "roadmap": {
+        "top10": [
+          "Knitweb/monitor#1",
+          "Knitweb/pulse#210",
+          "Knitweb/pulse#212",
+          "Knitweb/pulse#213"
+        ]
+      },
+      "status": {
+        "blocked": [
+          "Knitweb/control-plane#8",
+          "Knitweb/control-plane#11"
+        ]
+      },
+      "type": {
+        "p2p": [
+          "Knitweb/pulse#60"
+        ]
+      }
+    },
+    "by_epic": {
+      "(none)": [
+        "Knitweb/bt#1",
+        "Knitweb/control-plane#7",
+        "Knitweb/control-plane#8",
+        "Knitweb/control-plane#9",
+        "Knitweb/control-plane#11",
+        "Knitweb/control-plane#12",
+        "Knitweb/control-plane#14",
+        "Knitweb/docs#1",
+        "Knitweb/gither#1",
+        "Knitweb/gither#3",
+        "Knitweb/gither#4",
+        "Knitweb/gither#5",
+        "Knitweb/gither#6",
+        "Knitweb/gither#7",
+        "Knitweb/gither#9",
+        "Knitweb/gither#10",
+        "Knitweb/gither#11",
+        "Knitweb/gither#12",
+        "Knitweb/gither#13",
+        "Knitweb/gither#14",
+        "Knitweb/gither#15",
+        "Knitweb/gither#16",
+        "Knitweb/gither#17",
+        "Knitweb/gither#18",
+        "Knitweb/gither#21",
+        "Knitweb/gither#23",
+        "Knitweb/gither#24",
+        "Knitweb/gither#25",
+        "Knitweb/gither#26",
+        "Knitweb/gither#27",
+        "Knitweb/gither#28",
+        "Knitweb/knitweb.github.io#1",
+        "Knitweb/monitor#1",
+        "Knitweb/monitor#4",
+        "Knitweb/pulse#60",
+        "Knitweb/pulse#109",
+        "Knitweb/pulse#210",
+        "Knitweb/pulse#212",
+        "Knitweb/pulse#213",
+        "Knitweb/pulse#270",
+        "Knitweb/pulse#271",
+        "Knitweb/pulse#272",
+        "Knitweb/pulse#312",
+        "Knitweb/pulse#400",
+        "Knitweb/pulse#438",
+        "Knitweb/pulse#451",
+        "Knitweb/vank#1"
+      ],
+      "epic:backends": [
+        "Knitweb/pulse#126",
+        "Knitweb/pulse#127"
+      ],
+      "epic:code-graph": [
+        "Knitweb/gither#52",
+        "Knitweb/gither#53",
+        "Knitweb/gither#57",
+        "Knitweb/gither#58",
+        "Knitweb/gither#61",
+        "Knitweb/gither#64",
+        "Knitweb/gither#66"
+      ],
+      "epic:edge": [
+        "Knitweb/pulse#130"
+      ],
+      "epic:fabric": [
+        "Knitweb/gither#29",
+        "Knitweb/gither#31"
+      ],
+      "epic:federation": [
+        "Knitweb/gither#30",
+        "Knitweb/gither#63"
+      ],
+      "epic:gither": [
+        "Knitweb/gither#32",
+        "Knitweb/gither#33",
+        "Knitweb/gither#34",
+        "Knitweb/gither#35",
+        "Knitweb/gither#36",
+        "Knitweb/gither#37"
+      ],
+      "epic:governance": [
+        "Knitweb/gither#41",
+        "Knitweb/gither#42"
+      ],
+      "epic:identity": [
+        "Knitweb/gither#46",
+        "Knitweb/gither#47",
+        "Knitweb/gither#48",
+        "Knitweb/gither#65"
+      ],
+      "epic:interpret": [
+        "Knitweb/pulse#111"
+      ],
+      "epic:knowledge": [
+        "Knitweb/gither#43",
+        "Knitweb/gither#44",
+        "Knitweb/gither#45",
+        "Knitweb/gither#67"
+      ],
+      "epic:ops": [
+        "Knitweb/gither#49",
+        "Knitweb/gither#50",
+        "Knitweb/gither#51"
+      ],
+      "epic:p2p-transport-and-mesh": [
+        "Knitweb/bt#74"
+      ],
+      "epic:pouw": [
+        "Knitweb/pulse#115"
+      ],
+      "epic:reputation": [
+        "Knitweb/pulse#121"
+      ],
+      "epic:security-formal-ops-ux-docs": [
+        "Knitweb/bt#116"
+      ],
+      "epic:settlement": [
+        "Knitweb/gither#38",
+        "Knitweb/gither#39",
+        "Knitweb/gither#40"
+      ],
+      "epic:settlement-mining": [
+        "Knitweb/pulse#122",
+        "Knitweb/pulse#123",
+        "Knitweb/pulse#124",
+        "Knitweb/pulse#125"
+      ],
+      "Knitweb/pulse#109": [
+        "Knitweb/pulse#111",
+        "Knitweb/pulse#115",
+        "Knitweb/pulse#121",
+        "Knitweb/pulse#122",
+        "Knitweb/pulse#123",
+        "Knitweb/pulse#124",
+        "Knitweb/pulse#125",
+        "Knitweb/pulse#126",
+        "Knitweb/pulse#127",
+        "Knitweb/pulse#130"
+      ],
+      "Knitweb/pulse#400": [
+        "Knitweb/pulse#410",
+        "Knitweb/pulse#412",
+        "Knitweb/pulse#414",
+        "Knitweb/pulse#431",
+        "Knitweb/pulse#440",
+        "Knitweb/pulse#443",
+        "Knitweb/pulse#446",
+        "Knitweb/pulse#447",
+        "Knitweb/pulse#449",
+        "Knitweb/pulse#450"
+      ],
+      "Knitweb/pulse#410": [
+        "Knitweb/pulse#447",
+        "Knitweb/pulse#450"
+      ],
+      "Knitweb/pulse#412": [
+        "Knitweb/pulse#448"
+      ]
+    },
+    "by_status": {
+      "blocked": [
+        "Knitweb/control-plane#8",
+        "Knitweb/control-plane#11",
+        "Knitweb/pulse#115",
+        "Knitweb/pulse#123",
+        "Knitweb/pulse#124",
+        "Knitweb/pulse#125",
+        "Knitweb/pulse#127",
+        "Knitweb/pulse#130",
+        "Knitweb/pulse#449"
+      ],
+      "in_progress": [
+        "Knitweb/pulse#400",
+        "Knitweb/pulse#410",
+        "Knitweb/pulse#431",
+        "Knitweb/pulse#440",
+        "Knitweb/pulse#443",
+        "Knitweb/pulse#447"
+      ],
+      "ready_for_release": [
+        "Knitweb/pulse#438",
+        "Knitweb/pulse#446",
+        "Knitweb/pulse#450"
+      ],
+      "todo": [
+        "Knitweb/bt#1",
+        "Knitweb/bt#74",
+        "Knitweb/bt#116",
+        "Knitweb/control-plane#7",
+        "Knitweb/control-plane#9",
+        "Knitweb/control-plane#12",
+        "Knitweb/control-plane#14",
+        "Knitweb/docs#1",
+        "Knitweb/gither#1",
+        "Knitweb/gither#3",
+        "Knitweb/gither#4",
+        "Knitweb/gither#5",
+        "Knitweb/gither#6",
+        "Knitweb/gither#7",
+        "Knitweb/gither#9",
+        "Knitweb/gither#10",
+        "Knitweb/gither#11",
+        "Knitweb/gither#12",
+        "Knitweb/gither#13",
+        "Knitweb/gither#14",
+        "Knitweb/gither#15",
+        "Knitweb/gither#16",
+        "Knitweb/gither#17",
+        "Knitweb/gither#18",
+        "Knitweb/gither#21",
+        "Knitweb/gither#23",
+        "Knitweb/gither#24",
+        "Knitweb/gither#25",
+        "Knitweb/gither#26",
+        "Knitweb/gither#27",
+        "Knitweb/gither#28",
+        "Knitweb/gither#29",
+        "Knitweb/gither#30",
+        "Knitweb/gither#31",
+        "Knitweb/gither#32",
+        "Knitweb/gither#33",
+        "Knitweb/gither#34",
+        "Knitweb/gither#35",
+        "Knitweb/gither#36",
+        "Knitweb/gither#37",
+        "Knitweb/gither#38",
+        "Knitweb/gither#39",
+        "Knitweb/gither#40",
+        "Knitweb/gither#41",
+        "Knitweb/gither#42",
+        "Knitweb/gither#43",
+        "Knitweb/gither#44",
+        "Knitweb/gither#45",
+        "Knitweb/gither#46",
+        "Knitweb/gither#47",
+        "Knitweb/gither#48",
+        "Knitweb/gither#49",
+        "Knitweb/gither#50",
+        "Knitweb/gither#51",
+        "Knitweb/gither#52",
+        "Knitweb/gither#53",
+        "Knitweb/gither#57",
+        "Knitweb/gither#58",
+        "Knitweb/gither#61",
+        "Knitweb/gither#63",
+        "Knitweb/gither#64",
+        "Knitweb/gither#65",
+        "Knitweb/gither#66",
+        "Knitweb/gither#67",
+        "Knitweb/knitweb.github.io#1",
+        "Knitweb/monitor#1",
+        "Knitweb/monitor#4",
+        "Knitweb/pulse#60",
+        "Knitweb/pulse#109",
+        "Knitweb/pulse#111",
+        "Knitweb/pulse#121",
+        "Knitweb/pulse#122",
+        "Knitweb/pulse#126",
+        "Knitweb/pulse#210",
+        "Knitweb/pulse#212",
+        "Knitweb/pulse#213",
+        "Knitweb/pulse#270",
+        "Knitweb/pulse#271",
+        "Knitweb/pulse#272",
+        "Knitweb/pulse#312",
+        "Knitweb/pulse#412",
+        "Knitweb/pulse#414",
+        "Knitweb/pulse#448",
+        "Knitweb/pulse#451",
+        "Knitweb/vank#1"
+      ]
+    }
+  },
+  "views": {
+    "now": [
+      "Knitweb/control-plane#7",
+      "Knitweb/control-plane#12",
+      "Knitweb/control-plane#14"
+    ],
+    "blocked": [
+      "Knitweb/control-plane#8",
+      "Knitweb/control-plane#11",
+      "Knitweb/pulse#115",
+      "Knitweb/pulse#123",
+      "Knitweb/pulse#124",
+      "Knitweb/pulse#125",
+      "Knitweb/pulse#127",
+      "Knitweb/pulse#130",
+      "Knitweb/pulse#449"
+    ],
+    "waiting_for_evidence": [],
+    "security": [
+      "Knitweb/control-plane#8",
+      "Knitweb/control-plane#14",
+      "Knitweb/gither#17"
+    ],
+    "ready_for_release": [
+      "Knitweb/pulse#438",
+      "Knitweb/pulse#446",
+      "Knitweb/pulse#450"
+    ]
+  },
+  "gaps": [
+    {
+      "key": "Knitweb/bt#1",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/bt#74",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/bt#116",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/control-plane#7",
+      "missing": [
+        "owner"
+      ]
+    },
+    {
+      "key": "Knitweb/control-plane#8",
+      "missing": [
+        "owner"
+      ]
+    },
+    {
+      "key": "Knitweb/control-plane#9",
+      "missing": [
+        "owner"
+      ]
+    },
+    {
+      "key": "Knitweb/control-plane#11",
+      "missing": [
+        "owner"
+      ]
+    },
+    {
+      "key": "Knitweb/control-plane#12",
+      "missing": [
+        "owner"
+      ]
+    },
+    {
+      "key": "Knitweb/control-plane#14",
+      "missing": [
+        "owner"
+      ]
+    },
+    {
+      "key": "Knitweb/docs#1",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#1",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#3",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#4",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#5",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#6",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#7",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#9",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#10",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#11",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#12",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#13",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#14",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#15",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#16",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#17",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#18",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#21",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#23",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#24",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#25",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#26",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#27",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#28",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#29",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#30",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#31",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#32",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#33",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#34",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#35",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#36",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#37",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#38",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#39",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#40",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#41",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#42",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#43",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#44",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#45",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#46",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#47",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#48",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#49",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#50",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#51",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#52",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#53",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#57",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#58",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#61",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#63",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#64",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#65",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#66",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/gither#67",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/knitweb.github.io#1",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/monitor#1",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/monitor#4",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#60",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#109",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#111",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#115",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#121",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#122",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#123",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#124",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#125",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#126",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#127",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#130",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#210",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#212",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#213",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#270",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#271",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#272",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#312",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#400",
+      "missing": [
+        "owner",
+        "priority"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#410",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#412",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#414",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#431",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#440",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#443",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#447",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#448",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/pulse#451",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "key": "Knitweb/vank#1",
+      "missing": [
+        "owner",
+        "priority",
+        "acceptance_criteria"
+      ]
+    }
+  ],
+  "warnings": []
+}

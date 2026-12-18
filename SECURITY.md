@@ -24,9 +24,9 @@
 ## Security backlog
 
 - Replace the local bearer token with GitHub App installation authentication and short-lived operator sessions.
-- Add deployment-edge replay-window checks. The outbox already records each delivery and every replay of it with its receipt time, but a captured signed body can still be resent under a new delivery id.
+- Add deployment-edge replay-window checks. The outbox already records each delivery and every replay of it with its receipt time, but a captured signed body can still be resent under a new delivery id. GitHub signs no timestamp, and a legitimate redelivery carries its original payload, so a window in the service itself would drop real deliveries; it belongs at the edge.
 - Replace the in-process rate limiter with edge-backed limits for multi-instance deployments.
 - Validate each adapter response against its contract schema at runtime before a real adapter is wired into the service. The schemas in `schemas/adapters/` are closed (unknown fields are rejected) and are enforced in the contract tests. Ajv is a dev dependency only, so runtime validation needs a reviewed runtime dependency or generated validators.
-- Add dependency scanning, secret scanning, CodeQL, and signed release provenance in CI.
-- Add authorization tests for every future state-changing endpoint.
+- CI already runs CodeQL, `npm audit --audit-level=high` and Dependabot (npm, Actions, Docker), and pins every workflow action to a commit SHA. Still open: secret scanning and Dependabot alerts (repository settings, owner action) and signed release provenance (there are no releases yet).
+- Every route must be declared with its authentication in `src/test/routes.test.ts`, which also proves that only `GET /health` answers without credentials. A future state-changing endpoint needs its own authorization test next to that declaration.
 - Promote the Paperclip Compose file into a reviewed deployment configuration that meets `docs/deployment-hardening.md`, with pinned digests and a data-service smoke check run in CI (#14). The control plane's own `compose.yaml` already meets it and is checked in CI.
