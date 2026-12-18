@@ -9,6 +9,13 @@ function list(value: string | undefined, fallback: string): string[] {
     .filter(Boolean)
 }
 
+// No default credentials: refuse to start rather than run with a missing secret.
+const missing = ['GITHUB_WEBHOOK_SECRET', 'CONTROL_PLANE_ADMIN_TOKEN'].filter((name) => !process.env[name])
+if (missing.length > 0) {
+  console.error(`control-plane: missing required environment variable(s): ${missing.join(', ')}`)
+  process.exit(1)
+}
+
 const host = process.env.CONTROL_PLANE_HOST ?? '127.0.0.1'
 const port = Number(process.env.CONTROL_PLANE_PORT ?? 8787)
 

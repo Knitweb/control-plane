@@ -1,0 +1,8 @@
+.git
+.github
+.env
+.env.*
+data/
+dist/
+node_modules/
+coverage/

@@ -20,6 +20,8 @@ GITHUB_WEBHOOK_SECRET='local-secret' CONTROL_PLANE_ADMIN_TOKEN='local-admin-toke
 
 The health endpoint is `GET /health`. Authenticated event inspection uses `Authorization: Bearer <CONTROL_PLANE_ADMIN_TOKEN>` at `GET /api/events`.
 
+With Docker, `compose.yaml` runs the same service hardened: loopback-only, no default secrets, non-root, read-only root filesystem, resource limits and a healthcheck. Copy `.env.example` to `.env`, fill in both secrets, then `docker compose up --detach --build --wait`.
+
 After a deployment, `npm run smoke -- <base-url> [host-header]` checks that the running service rejects unauthenticated access. See `docs/deployment-hardening.md` for the deployment baseline: digest-pinned images, internal networks, and authentication and TLS for the data services.
 
 ## Backlog mappings

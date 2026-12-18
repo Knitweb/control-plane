@@ -24,4 +24,4 @@
 - Add schema validation for each adapter payload and reject unknown high-risk fields.
 - Add dependency scanning, secret scanning, CodeQL, and signed release provenance in CI.
 - Add authorization tests for every future state-changing endpoint.
-- Promote the Paperclip Compose file into a reviewed deployment configuration that meets `docs/deployment-hardening.md`, with pinned digests and a data-service smoke check run in CI (#14).
+- Promote the Paperclip Compose file into a reviewed deployment configuration that meets `docs/deployment-hardening.md`, with pinned digests and a data-service smoke check run in CI (#14). The control plane's own `compose.yaml` already meets it and is checked in CI.

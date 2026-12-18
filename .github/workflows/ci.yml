@@ -22,3 +22,37 @@ jobs:
       - name: Compose images are pinned by digest
         run: git ls-files -z '*compose*.yml' '*compose*.yaml' | xargs -0 bash scripts/pin-image-digests.sh --check
 
+
+  compose:
+    # Builds and starts compose.yaml, then proves the running stack keeps its hardening and
+    # rejects unauthenticated access. Secrets are throwaway values made for this run.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Static checks (fail-fast on missing secrets, hardened defaults, pinned bases)
+        run: bash scripts/check-compose.sh
+      - name: Throwaway secrets
+        run: |
+          for name in GITHUB_WEBHOOK_SECRET CONTROL_PLANE_ADMIN_TOKEN; do
+            value="$(openssl rand -hex 32)"
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+          done
+      - name: Start the stack and wait for its healthcheck
+        run: docker compose up --detach --build --wait --wait-timeout 120
+      - name: Unauthenticated access is rejected
+        run: npm run smoke -- http://127.0.0.1:8787
+      - name: Running stack keeps its hardening
+        run: bash scripts/check-compose.sh --running
+      - name: Logs
+        if: always()
+        run: docker compose logs --no-color || true
+      - name: Stop
+        if: always()
+        run: docker compose down --volumes || true
