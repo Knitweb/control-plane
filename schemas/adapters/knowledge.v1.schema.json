@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:knitweb:control:adapter:knowledge:v1",
+  "title": "Knowledge adapter contract v1",
+  "description": "Query and assert CID-addressed records of the core classes Fact, Source, Method, Attestation and Link. Numbers are integers: canonical dag-cbor has no floats.",
+  "type": "object",
+  "required": [
+    "schema",
+    "kind"
+  ],
+  "properties": {
+    "schema": {
+      "const": "knitweb.control.adapter.knowledge/v1"
+    },
+    "kind": {
+      "enum": [
+        "fact_query",
+        "fact_query_result",
+        "assert_request",
+        "assert_receipt",
+        "knowledge_entry"
+      ]
+    }
+  },
+  "discriminator": {
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/fact_query"
+    },
+    {
+      "$ref": "#/$defs/fact_query_result"
+    },
+    {
+      "$ref": "#/$defs/assert_request"
+    },
+    {
+      "$ref": "#/$defs/assert_receipt"
+    },
+    {
+      "$ref": "#/$defs/knowledge_entry"
+    }
+  ],
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "uri": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^[a-z][a-z0-9+.-]*:[^\\s]+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "cid": {
+      "type": "string",
+      "pattern": "^bafyrei[a-z2-7]{52}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "subject",
+        "predicate",
+        "object",
+        "source"
+      ],
+      "properties": {
+        "class": {
+          "const": "Fact"
+        },
+        "subject": {
+          "$ref": "#/$defs/text"
+        },
+        "predicate": {
+          "$ref": "#/$defs/text"
+        },
+        "object": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/cid"
+        },
+        "method": {
+          "$ref": "#/$defs/cid"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "uri"
+      ],
+      "properties": {
+        "class": {
+          "const": "Source"
+        },
+        "uri": {
+          "$ref": "#/$defs/uri"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "retrieved_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "name"
+      ],
+      "properties": {
+        "class": {
+          "const": "Method"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "uri": {
+          "$ref": "#/$defs/uri"
+        }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "target",
+        "attester",
+        "signature"
+      ],
+      "properties": {
+        "class": {
+          "const": "Attestation"
+        },
+        "target": {
+          "$ref": "#/$defs/cid"
+        },
+        "attester": {
+          "$ref": "#/$defs/text"
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "src",
+        "dst",
+        "rel",
+        "weight"
+      ],
+      "properties": {
+        "class": {
+          "const": "Link"
+        },
+        "src": {
+          "$ref": "#/$defs/cid"
+        },
+        "dst": {
+          "$ref": "#/$defs/cid"
+        },
+        "rel": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "weight": {
+          "type": "integer"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "class"
+      ],
+      "discriminator": {
+        "propertyName": "class"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/fact"
+        },
+        {
+          "$ref": "#/$defs/source"
+        },
+        {
+          "$ref": "#/$defs/method"
+        },
+        {
+          "$ref": "#/$defs/attestation"
+        },
+        {
+          "$ref": "#/$defs/link"
+        }
+      ]
+    },
+    "record_class": {
+      "enum": [
+        "Fact",
+        "Source",
+        "Method",
+        "Attestation",
+        "Link"
+      ]
+    },
+    "fact_query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "limit"
+      ],
+      "properties": {
+        "schema": {
+          "const": "knitweb.control.adapter.knowledge/v1"
+        },
+        "kind": {
+          "const": "fact_query"
+        },
+        "class": {
+          "$ref": "#/$defs/record_class"
+        },
+        "subject": {
+          "$ref": "#/$defs/text"
+        },
+        "predicate": {
+          "$ref": "#/$defs/text"
+        },
+        "cid": {
+          "$ref": "#/$defs/cid"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "fact_query_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "entries",
+        "truncated"
+      ],
+      "properties": {
+        "schema": {
+          "const": "knitweb.control.adapter.knowledge/v1"
+        },
+        "kind": {
+          "const": "fact_query_result"
+        },
+        "entries": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cid",
+              "record"
+            ],
+            "properties": {
+              "cid": {
+                "$ref": "#/$defs/cid"
+              },
+              "record": {
+                "$ref": "#/$defs/record"
+              }
+            }
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "assert_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "record"
+      ],
+      "properties": {
+        "schema": {
+          "const": "knitweb.control.adapter.knowledge/v1"
+        },
+        "kind": {
+          "const": "assert_request"
+        },
+        "record": {
+          "$ref": "#/$defs/record"
+        }
+      }
+    },
+    "assert_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "cid",
+        "class",
+        "created"
+      ],
+      "properties": {
+        "schema": {
+          "const": "knitweb.control.adapter.knowledge/v1"
+        },
+        "kind": {
+          "const": "assert_receipt"
+        },
+        "cid": {
+          "$ref": "#/$defs/cid"
+        },
+        "class": {
+          "$ref": "#/$defs/record_class"
+        },
+        "created": {
+          "type": "boolean"
+        }
+      }
+    },
+    "knowledge_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "cid",
+        "record"
+      ],
+      "description": "One record with its CID; the payload of a `knowledge.record.observed` event.",
+      "properties": {
+        "schema": {
+          "const": "knitweb.control.adapter.knowledge/v1"
+        },
+        "kind": {
+          "const": "knowledge_entry"
+        },
+        "cid": {
+          "$ref": "#/$defs/cid"
+        },
+        "record": {
+          "$ref": "#/$defs/record"
+        }
+      }
+    }
+  }
+}

@@ -1,15 +1,26 @@
-export type EventType =
-  | 'github.issue.updated'
-  | 'github.pull_request.updated'
-  | 'github.workflow.completed'
-  | 'github.project_item.updated'
-  | 'agent.task.updated'
-  | 'evidence.recorded'
-  | 'adapter.health.updated'
+/** Every `type` a `knitweb.control.event/v1` event can carry. Adding a value is additive within v1. */
+export const eventTypes = [
+  'github.issue.updated',
+  'github.pull_request.updated',
+  'github.workflow.completed',
+  'github.project_item.updated',
+  'agent.task.updated',
+  'evidence.recorded',
+  'adapter.health.updated',
+  'molgang.manifest.updated',
+  'numerai.submission.updated',
+  'numerai.metrics.updated',
+  'knowledge.record.observed',
+] as const
+
+export type EventType = (typeof eventTypes)[number]
 
 export interface ProvenanceRef {
   uri: string
+  /** Commit or content digest (hex) of what `uri` points at. */
   sha?: string
+  /** CIDv1 (dag-cbor, sha2-256) of the content-addressed record this event came from. */
+  cid?: string
 }
 
 export interface ControlEvent<T = unknown> {

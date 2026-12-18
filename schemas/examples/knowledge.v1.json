@@ -1,0 +1,98 @@
+[
+  {
+    "schema": "knitweb.control.adapter.knowledge/v1",
+    "kind": "assert_request",
+    "record": {
+      "class": "Source",
+      "uri": "https://example.org/datasets/boiling-points",
+      "title": "Example boiling points",
+      "retrieved_at": "2026-12-01T00:00:00Z",
+      "sha256": "b277fd623676a525c29b9eb155afc8c9010681814ceafb2d7627f47b9a232576"
+    }
+  },
+  {
+    "schema": "knitweb.control.adapter.knowledge/v1",
+    "kind": "assert_receipt",
+    "cid": "bafyreiheomxgsu7h7x7ai2egmhaiefa3dy5se4hz5x5f5vn2dsfh7rh2uq",
+    "class": "Source",
+    "created": true
+  },
+  {
+    "schema": "knitweb.control.adapter.knowledge/v1",
+    "kind": "fact_query",
+    "class": "Fact",
+    "subject": "example:water",
+    "limit": 10
+  },
+  {
+    "schema": "knitweb.control.adapter.knowledge/v1",
+    "kind": "fact_query_result",
+    "entries": [
+      {
+        "cid": "bafyreibez54wqhgxdubqv4vd5j5c3dvpdzihilp644xnflpe464v4kmiti",
+        "record": {
+          "class": "Fact",
+          "subject": "example:water",
+          "predicate": "example:boilingPointMilliKelvin",
+          "object": 373150,
+          "source": "bafyreiheomxgsu7h7x7ai2egmhaiefa3dy5se4hz5x5f5vn2dsfh7rh2uq",
+          "method": "bafyreihmpedoghvzsbxkafxpp73ik6l3cdmuocweqys4nu2mhxjonmuxoy",
+          "observed_at": "2026-12-01T00:00:00Z"
+        }
+      },
+      {
+        "cid": "bafyreibhi6nfelsqo3oq2xfhjpklxke2gh7mo4t7r4zkrftppdergwqbki",
+        "record": {
+          "class": "Link",
+          "src": "bafyreibez54wqhgxdubqv4vd5j5c3dvpdzihilp644xnflpe464v4kmiti",
+          "dst": "bafyreiheomxgsu7h7x7ai2egmhaiefa3dy5se4hz5x5f5vn2dsfh7rh2uq",
+          "rel": "supports",
+          "weight": 1
+        }
+      },
+      {
+        "cid": "bafyreifkxoi3yfz2znwai3m7ppzpjo5b3p7vq55fftsmgezqplbmxdoq7y",
+        "record": {
+          "class": "Attestation",
+          "target": "bafyreibez54wqhgxdubqv4vd5j5c3dvpdzihilp644xnflpe464v4kmiti",
+          "attester": "did:key:z6MkExampleAttesterKey",
+          "signature": "ZXhhbXBsZS1zaWduYXR1cmU"
+        }
+      },
+      {
+        "cid": "bafyreiheomxgsu7h7x7ai2egmhaiefa3dy5se4hz5x5f5vn2dsfh7rh2uq",
+        "record": {
+          "class": "Source",
+          "uri": "https://example.org/datasets/boiling-points",
+          "title": "Example boiling points",
+          "retrieved_at": "2026-12-01T00:00:00Z",
+          "sha256": "b277fd623676a525c29b9eb155afc8c9010681814ceafb2d7627f47b9a232576"
+        }
+      },
+      {
+        "cid": "bafyreihmpedoghvzsbxkafxpp73ik6l3cdmuocweqys4nu2mhxjonmuxoy",
+        "record": {
+          "class": "Method",
+          "name": "example-extraction",
+          "version": "1.0.0",
+          "uri": "https://example.org/methods/extraction"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "schema": "knitweb.control.adapter.knowledge/v1",
+    "kind": "knowledge_entry",
+    "cid": "bafyreibez54wqhgxdubqv4vd5j5c3dvpdzihilp644xnflpe464v4kmiti",
+    "record": {
+      "class": "Fact",
+      "subject": "example:water",
+      "predicate": "example:boilingPointMilliKelvin",
+      "object": 373150,
+      "source": "bafyreiheomxgsu7h7x7ai2egmhaiefa3dy5se4hz5x5f5vn2dsfh7rh2uq",
+      "method": "bafyreihmpedoghvzsbxkafxpp73ik6l3cdmuocweqys4nu2mhxjonmuxoy",
+      "observed_at": "2026-12-01T00:00:00Z"
+    }
+  }
+]

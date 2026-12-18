@@ -1,0 +1,84 @@
+[
+  {
+    "schema": "knitweb.control.adapter.molgang/v1",
+    "kind": "engine_manifest",
+    "engine": "example-engine",
+    "version": "0.2.0",
+    "status": "published",
+    "published_at": "2026-12-01T09:00:00Z",
+    "source": {
+      "uri": "https://example.org/example-engine.git",
+      "commit_sha": "9c0abe51c6e6655d81de2d044d4fb194931f058c"
+    },
+    "artifacts": [
+      {
+        "name": "example_engine-0.2.0-py3-none-any.whl",
+        "sha256": "c70b5a65b2e3a27dc5ec5caef76f83b553f3a6778082a6a6089e8e23a9d61582",
+        "size_bytes": 48213
+      }
+    ]
+  },
+  {
+    "schema": "knitweb.control.adapter.molgang/v1",
+    "kind": "engine_manifest",
+    "engine": "example-engine",
+    "version": "0.1.0",
+    "status": "yanked",
+    "published_at": "2026-11-01T09:00:00Z",
+    "source": {
+      "uri": "https://example.org/example-engine.git",
+      "commit_sha": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1b"
+    },
+    "artifacts": [
+      {
+        "name": "example_engine-0.1.0-py3-none-any.whl",
+        "sha256": "8d3643d932fe9ba914c1df95d6998423b938223b81c4b3f8dc69eff2a9cf59be",
+        "size_bytes": 48213
+      }
+    ]
+  },
+  {
+    "schema": "knitweb.control.adapter.molgang/v1",
+    "kind": "engine_manifest_list",
+    "manifests": [
+      {
+        "schema": "knitweb.control.adapter.molgang/v1",
+        "kind": "engine_manifest",
+        "engine": "example-engine",
+        "version": "0.1.0",
+        "status": "yanked",
+        "published_at": "2026-11-01T09:00:00Z",
+        "source": {
+          "uri": "https://example.org/example-engine.git",
+          "commit_sha": "d0f631ca1ddba8db3bcfcb9e057cdc98d0379f1b"
+        },
+        "artifacts": [
+          {
+            "name": "example_engine-0.1.0-py3-none-any.whl",
+            "sha256": "8d3643d932fe9ba914c1df95d6998423b938223b81c4b3f8dc69eff2a9cf59be",
+            "size_bytes": 48213
+          }
+        ]
+      },
+      {
+        "schema": "knitweb.control.adapter.molgang/v1",
+        "kind": "engine_manifest",
+        "engine": "example-engine",
+        "version": "0.2.0",
+        "status": "published",
+        "published_at": "2026-12-01T09:00:00Z",
+        "source": {
+          "uri": "https://example.org/example-engine.git",
+          "commit_sha": "9c0abe51c6e6655d81de2d044d4fb194931f058c"
+        },
+        "artifacts": [
+          {
+            "name": "example_engine-0.2.0-py3-none-any.whl",
+            "sha256": "c70b5a65b2e3a27dc5ec5caef76f83b553f3a6778082a6a6089e8e23a9d61582",
+            "size_bytes": 48213
+          }
+        ]
+      }
+    ]
+  }
+]
