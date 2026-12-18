@@ -60,3 +60,34 @@ jobs:
       - name: Stop
         if: always()
         run: docker compose down --volumes || true
+
+  paperclip-compose:
+    # Builds and starts custom-paperclip/docker-compose.yml, then proves the running Neo4j,
+    # Kafka and Redis reject unauthenticated access while the correct credential still works
+    # (#14, docs/deployment-hardening.md section 5). Secrets are throwaway values for this run.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Throwaway secrets
+        run: |
+          for name in NEO4J_PASSWORD REDIS_PASSWORD KAFKA_ADMIN_PASSWORD KAFKA_CLIENT_PASSWORD; do
+            value="$(openssl rand -hex 32)"
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+          done
+      - name: Start the stack and wait for its healthcheck
+        working-directory: custom-paperclip
+        run: docker compose up --detach --wait --wait-timeout 180
+      - name: Unauthenticated access is rejected
+        working-directory: custom-paperclip
+        run: bash scripts/smoke-paperclip.sh
+      - name: Logs
+        if: always()
+        working-directory: custom-paperclip
+        run: docker compose logs --no-color || true
+      - name: Stop
+        if: always()
+        working-directory: custom-paperclip
+        run: docker compose down --volumes || true

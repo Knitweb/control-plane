@@ -1,0 +1,21 @@
+# Local-development-only port publishing for the Paperclip data services.
+# Not named docker-compose.override.yml on purpose: Compose auto-loads that filename, which
+# would publish these ports by default. Opt in explicitly instead:
+#
+#   docker compose -f custom-paperclip/docker-compose.yml -f custom-paperclip/docker-compose.dev.yml \
+#     --env-file custom-paperclip/.env up --detach --wait
+#
+# Every port binds to 127.0.0.1 only. Do not use this file outside a single developer machine.
+services:
+  neo4j:
+    ports:
+      - "127.0.0.1:7474:7474" # Neo4j Browser (HTTP), for inspecting the graph by hand
+      - "127.0.0.1:7687:7687" # Bolt, for a local driver or cypher-shell outside the network
+
+  redis:
+    ports:
+      - "127.0.0.1:6379:6379" # redis-cli against the local instance
+
+  kafka:
+    ports:
+      - "127.0.0.1:9092:9092" # a local producer/consumer outside the Compose network
