@@ -10,7 +10,7 @@
 import { randomUUID } from 'node:crypto'
 import type { ControlEvent, EventType, ProvenanceRef } from '../types.js'
 
-export type AdapterSystem = 'agent' | 'molgang' | 'numerai' | 'knowledge'
+export type AdapterSystem = 'agent' | 'molgang' | 'numerai' | 'knowledge' | 'pulse'
 
 /** Versioned schema id of each contract; every wire message carries it in `schema`. */
 export const contractIds = {
@@ -18,6 +18,7 @@ export const contractIds = {
   molgang: 'knitweb.control.adapter.molgang/v1',
   numerai: 'knitweb.control.adapter.numerai/v1',
   knowledge: 'knitweb.control.adapter.knowledge/v1',
+  pulse: 'knitweb.control.adapter.pulse/v1',
 } as const satisfies Record<AdapterSystem, string>
 
 export interface AdapterInfo {

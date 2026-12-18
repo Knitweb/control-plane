@@ -15,6 +15,7 @@ const files = {
   [contractIds.molgang]: 'schemas/adapters/molgang.v1.schema.json',
   [contractIds.numerai]: 'schemas/adapters/numerai.v1.schema.json',
   [contractIds.knowledge]: 'schemas/adapters/knowledge.v1.schema.json',
+  [contractIds.pulse]: 'schemas/adapters/pulse.v1.schema.json',
 } as const
 
 export type SchemaId = keyof typeof files

@@ -1,0 +1,17 @@
+{
+  "source": {
+    "repository": "Knitweb/pulse",
+    "commit": "7d8fd1cf4943287844b445b70e0857327b8ff518",
+    "paths": [
+      "docs/LENS_INTERPRET_ENDPOINT.md",
+      "spec/openapi/pulse-node-v1.yaml"
+    ],
+    "retrieved_at": "2026-12-18T00:00:00Z",
+    "note": "gateway_health, interpret_ok, interpret_not_installed and interpret_error are the gateway's own documented example response bodies, copied from docs/LENS_INTERPRET_ENDPOINT.md ('GatewayHealth', the Lens contract's 200/501/502 examples) and typed by spec/openapi/pulse-node-v1.yaml. actor_balance has no literal example in either document (only the GatewayActor field types); it is a schema-shaped illustration, not a recorded response, and is not covered by this fixture's provenance."
+  },
+  "gateway_health": { "ok": true, "app": "molgang" },
+  "interpret_ok": { "ok": true, "lens": true, "query": "what links to water", "result": { "matched_cids": ["bafyreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy"] } },
+  "interpret_not_installed": { "ok": false, "lens": false, "reason": "no-interpreter-installed", "query": "what links to water", "nodes": 0, "edges": 0 },
+  "interpret_error": { "ok": false, "lens": true, "reason": "interpreter-error", "query": "what links to water" },
+  "malformed": { "ok": true, "lens": "yes" }
+}

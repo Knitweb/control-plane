@@ -11,6 +11,9 @@ export const eventTypes = [
   'numerai.submission.updated',
   'numerai.metrics.updated',
   'knowledge.record.observed',
+  'pulse.node.updated',
+  'pulse.balance.updated',
+  'pulse.interpretation.recorded',
 ] as const
 
 export type EventType = (typeof eventTypes)[number]

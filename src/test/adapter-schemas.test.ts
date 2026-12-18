@@ -173,7 +173,7 @@ test('an upstream exception is Blocked as unavailable, and its text is not copie
 test('adapter modules depend on nothing but node:crypto, each other and the event types', async () => {
   const directory = new URL('src/adapters/', repoRoot)
   const files = (await readdir(directory)).filter((name) => name.endsWith('.ts'))
-  assert.deepEqual(files.sort(), ['agent.ts', 'cid.ts', 'contract.ts', 'knowledge.ts', 'molgang.ts', 'numerai.ts'])
+  assert.deepEqual(files.sort(), ['agent.ts', 'cid.ts', 'contract.ts', 'knowledge.ts', 'molgang.ts', 'numerai.ts', 'pulse.ts'])
   for (const file of files) {
     const source = await readFile(new URL(file, directory), 'utf8')
     const specifiers = [...source.matchAll(/^\s*(?:import|export)\b[^'"]*?from\s+'([^']+)'/gm)].map((match) => match[1])

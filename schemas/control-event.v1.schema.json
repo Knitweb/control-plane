@@ -37,7 +37,10 @@
         "molgang.manifest.updated",
         "numerai.submission.updated",
         "numerai.metrics.updated",
-        "knowledge.record.observed"
+        "knowledge.record.observed",
+        "pulse.node.updated",
+        "pulse.balance.updated",
+        "pulse.interpretation.recorded"
       ]
     },
     "occurred_at": {

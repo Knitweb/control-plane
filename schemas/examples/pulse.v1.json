@@ -1,0 +1,28 @@
+[
+  {
+    "schema": "knitweb.control.adapter.pulse/v1",
+    "kind": "node_health",
+    "node_id": "example-node",
+    "ok": true,
+    "app": "molgang"
+  },
+  {
+    "schema": "knitweb.control.adapter.pulse/v1",
+    "kind": "actor_balance",
+    "node_id": "example-node",
+    "id": "alice",
+    "address": "pls1qexampleaddress000000000000000000000",
+    "pulses": 4200
+  },
+  {
+    "schema": "knitweb.control.adapter.pulse/v1",
+    "kind": "interpretation",
+    "node_id": "example-node",
+    "query": "what links to water",
+    "result": {
+      "matched_cids": [
+        "bafyreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy"
+      ]
+    }
+  }
+]
