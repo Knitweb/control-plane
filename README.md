@@ -28,6 +28,32 @@ After a deployment, `npm run smoke -- <base-url> [host-header]` checks that the 
 
 `mappings/` holds machine-readable maps of legacy backlogs to their current state. `mappings/numerai_signal-legacy.json` maps `febuz/numerai_signal` issues 1-18 (#12); `scripts/verify-backlog-mapping.sh` compares a mapping with the live GitHub issue states.
 
+## Backlog and dependency views
+
+`npm run backlog` collects the open issues and pull requests of the configured owners and repositories through GitHub's GraphQL search, and writes `backlog.json` and `backlog.md` to `data/backlog/` (or `--out DIR`). It is an operator CLI and is not part of the service.
+
+```bash
+npm run build
+GITHUB_TOKEN=<read-only token> npm run backlog -- --owner <org> --repo <owner/name>
+# or: BACKLOG_OWNERS=<org,org> BACKLOG_REPOS=<owner/name,...> npm run backlog
+```
+
+- The token comes from `GITHUB_TOKEN` or `GH_TOKEN`. Nothing about scope is hardcoded.
+- Items are grouped by repository, by label prefix (`priority`, `area`, `epic`, and any other `prefix:value`), by epic (`epic:*` label or `Part of` target) and by status.
+- Dependency edges come from issue and pull request text: `Part of`, `Fixes`/`Closes`/`Resolves`, `Depends on`, `Blocked by`, `Blocks` and `Refs`. They take `#N`, `owner/repo#N` or a GitHub issue or pull request URL, and accept several references in one phrase. References in code, quotes and HTML comments are ignored.
+- Each edge records whether its target is `open` (in the backlog), `closed_or_missing` (its repository is in scope but the target is not open) or `out_of_scope`. Only open targets block.
+- Every item keeps its own GitHub number and shows owner (assignees), priority, dependencies, acceptance criteria (checked/total) and evidence. Active issues missing an owner, a priority or acceptance criteria are listed under Gaps.
+
+| View | Rule |
+|---|---|
+| Now | open, `priority:P0`, not blocked, not a draft |
+| Blocked | `status:blocked` label, or a `Depends on` / `Blocked by` reference to an item that is still open |
+| Waiting for Evidence | evidence required (`evidence:required` on the item, or on an issue a pull request links to), a non-draft pull request is up, and none of them has an `Evidence` section; not blocked |
+| Security | label `area:security`, `kind:security` or `security` |
+| Ready for Release | non-draft pull request, not blocked, checks green, no changes requested or review pending, no merge conflict, evidence supplied when required |
+
+`docs/examples/backlog/` holds the output for the synthetic fixture `src/test/fixtures/backlog-search.json`. A test regenerates it and fails when it is stale; refresh it with `npm run backlog:sample`. Tests never call GitHub.
+
 ## Security baseline
 
 - GitHub webhook signatures are verified with HMAC-SHA256 and constant-time comparison.
