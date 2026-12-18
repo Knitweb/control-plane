@@ -73,15 +73,29 @@ else
   fail "kafka: the admin credential could not create or list a topic"
 fi
 
-if out="$(exec_in kafka timeout 30 /opt/kafka/bin/kafka-topics.sh \
-    --bootstrap-server kafka:9092 --list 2>&1)"; then
+# The client retries the handshake until this 30s timeout, since kafka-topics.sh does not
+# give up on its own; a non-zero exit by itself only proves the client stopped, not why, so
+# the checks below also require the exact exit code and a broker-side rejection line.
+rc=0
+out="$(exec_in kafka timeout 30 /opt/kafka/bin/kafka-topics.sh \
+    --bootstrap-server kafka:9092 --list 2>&1)" || rc=$?
+
+if [[ "$rc" == 126 || "$rc" == 127 ]]; then
+  fail "kafka: could not even run kafka-topics.sh without SASL config (exit $rc): $out"
+elif [[ "$rc" == 0 ]]; then
   fail "kafka: an unauthenticated --list succeeded: $out"
+elif grep -q "$topic" <<<"$out"; then
+  fail "kafka: an unauthenticated --list still saw $topic"
 else
-  if grep -q "$topic" <<<"$out"; then
-    fail "kafka: an unauthenticated --list still saw $topic"
-  else
-    pass "kafka: an unauthenticated --list is rejected (no SASL config given)"
-  fi
+  pass "kafka: an unauthenticated --list is rejected (exit $rc)"
+fi
+
+# Broker-side proof that the handshake was actually refused, not just that the client gave
+# up: the broker logs this line the moment an unauthenticated client sends a Kafka request.
+if "${compose[@]}" logs kafka 2>/dev/null | grep -qi 'Failed authentication'; then
+  pass "kafka: the broker logged a failed authentication for the unauthenticated attempt"
+else
+  fail "kafka: no failed-authentication line found in the broker log"
 fi
 
 exit "$status"
