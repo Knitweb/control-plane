@@ -1,0 +1,64 @@
+[
+  {
+    "schema": "knitweb.control.adapter.agent/v1",
+    "kind": "task_submission",
+    "idempotency_key": "example-request-0001",
+    "task_type": "summarize-issue",
+    "input": {
+      "repository": "example-org/example",
+      "issue": 7
+    },
+    "requested_at": "2026-12-18T10:00:00.000Z",
+    "correlation_id": "example-correlation-1"
+  },
+  {
+    "schema": "knitweb.control.adapter.agent/v1",
+    "kind": "task_receipt",
+    "task_id": "task-1",
+    "idempotency_key": "example-request-0001",
+    "state": "queued",
+    "accepted_at": "2026-12-18T10:00:01.000Z"
+  },
+  {
+    "schema": "knitweb.control.adapter.agent/v1",
+    "kind": "task_status",
+    "task_id": "task-1",
+    "state": "running",
+    "updated_at": "2026-12-18T10:00:05.000Z",
+    "progress_percent": 40,
+    "message": "reading the issue"
+  },
+  {
+    "schema": "knitweb.control.adapter.agent/v1",
+    "kind": "task_result",
+    "task_id": "task-1",
+    "state": "succeeded",
+    "completed_at": "2026-12-18T10:01:00.000Z",
+    "output": {
+      "summary": "Adds adapter contracts."
+    },
+    "artifacts": [
+      {
+        "name": "summary.md",
+        "uri": "https://runner.example.org/tasks/task-1/summary.md",
+        "sha256": "f13dd30d608dc432a1fb22526259bb770a4511e7a6020e2ecb63983bf6d4df5c"
+      }
+    ],
+    "evidence": [
+      {
+        "uri": "https://runner.example.org/tasks/task-1/log",
+        "sha": "836ff184e7b41b1e13cb5fd89fa1de98dbbab99e9d2918913ff43b86a5c7c213"
+      }
+    ]
+  },
+  {
+    "schema": "knitweb.control.adapter.agent/v1",
+    "kind": "task_result",
+    "task_id": "task-2",
+    "state": "failed",
+    "completed_at": "2026-12-18T10:02:00.000Z",
+    "artifacts": [],
+    "evidence": [],
+    "error": "input repository not reachable"
+  }
+]

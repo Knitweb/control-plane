@@ -54,6 +54,20 @@ GITHUB_TOKEN=<read-only token> npm run backlog -- --owner <org> --repo <owner/na
 
 `docs/examples/backlog/` holds the output for the synthetic fixture `src/test/fixtures/backlog-search.json`. A test regenerates it and fails when it is stale; refresh it with `npm run backlog:sample`. Tests never call GitHub.
 
+## Adapter contracts
+
+`docs/adapter-contracts.md` defines the contracts for the agent runner, Molgang (read-only), Numerai (read-only) and knowledge systems.
+
+- **Contents.** Each contract has:
+  - TypeScript types in `src/adapters/`;
+  - a JSON Schema with a versioned id (`knitweb.control.adapter.<name>/v1`) in `schemas/adapters/`;
+  - an in-memory fake;
+  - a contract test suite in `src/test/contracts/` that a real adapter must also pass.
+- **Events.** `observe` turns adapter responses into `knitweb.control.event/v1` events. It turns adapter failures into `adapter.health.updated` events whose status is `blocked` or `waiting_for_evidence`.
+- **Knowledge records.** These are addressed by CIDv1 (dag-cbor, sha2-256).
+- **Checking samples.** `npm run contracts:check` validates the sample payloads in `schemas/examples/`.
+- **Not wired yet.** The service does not call any adapter yet.
+
 ## Security baseline
 
 - GitHub webhook signatures are verified with HMAC-SHA256 and constant-time comparison.

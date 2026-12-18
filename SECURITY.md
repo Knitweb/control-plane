@@ -13,6 +13,10 @@
 - Keep the service bound to localhost until it is placed behind an authenticated TLS edge.
 - Keep the outbox outside the repository and restrict it to owner read/write permissions.
 - Treat all webhook payloads and adapter responses as untrusted data.
+- Adapters read only a system's published interface, never another repository's source, database or private modules (`docs/adapter-contracts.md`).
+  - The adapter modules import nothing beyond `node:crypto` and the event types; a test enforces this.
+  - An adapter failure becomes a `blocked` or `waiting_for_evidence` event. Upstream exception text is not copied into it.
+  - The two write operations (agent `submit`, knowledge `assert`) are separate interfaces that the service does not call.
 - Do not add arbitrary outbound URL fetching or shell execution to adapters.
 - The backlog generator (`npm run backlog`) is an operator CLI outside the service. It calls only `https://api.github.com/graphql`, with a token read from `GITHUB_TOKEN` or `GH_TOKEN` that is never logged or written out. Owner and repository names are validated before they reach a search query. Issue text is treated as untrusted: it is parsed for references but not stored, and titles are escaped in the Markdown view. Output goes to the Git-ignored `data/` directory by default and can contain titles from private repositories.
 - Deployments follow `docs/deployment-hardening.md`: digest-pinned images (enforced in CI for tracked Compose files), data services on internal networks, and no unauthenticated data-service access. `npm run smoke` proves that a deployed control plane rejects unauthenticated requests.
@@ -22,7 +26,7 @@
 - Replace the local bearer token with GitHub App installation authentication and short-lived operator sessions.
 - Add deployment-edge replay-window checks. The outbox already records each delivery and every replay of it with its receipt time, but a captured signed body can still be resent under a new delivery id.
 - Replace the in-process rate limiter with edge-backed limits for multi-instance deployments.
-- Add schema validation for each adapter payload and reject unknown high-risk fields.
+- Validate each adapter response against its contract schema at runtime before a real adapter is wired into the service. The schemas in `schemas/adapters/` are closed (unknown fields are rejected) and are enforced in the contract tests. Ajv is a dev dependency only, so runtime validation needs a reviewed runtime dependency or generated validators.
 - Add dependency scanning, secret scanning, CodeQL, and signed release provenance in CI.
 - Add authorization tests for every future state-changing endpoint.
 - Promote the Paperclip Compose file into a reviewed deployment configuration that meets `docs/deployment-hardening.md`, with pinned digests and a data-service smoke check run in CI (#14). The control plane's own `compose.yaml` already meets it and is checked in CI.

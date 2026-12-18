@@ -1,0 +1,57 @@
+[
+  {
+    "schema": "knitweb.control.adapter.numerai/v1",
+    "kind": "submission_status",
+    "model_id": "example-model",
+    "round": 1100,
+    "state": "scored",
+    "updated_at": "2026-12-10T18:00:00Z",
+    "submitted_at": "2026-11-15T13:30:00Z",
+    "file_sha256": "c581b7003004fc7802ad53db348477965e1179762e50f049231755e1b6ec8dbb"
+  },
+  {
+    "schema": "knitweb.control.adapter.numerai/v1",
+    "kind": "submission_status",
+    "model_id": "example-model",
+    "round": 1101,
+    "state": "scored",
+    "updated_at": "2026-12-11T18:00:00Z",
+    "submitted_at": "2026-11-16T13:30:00Z",
+    "file_sha256": "b15073f414c4fd192f003e2f6cfd94ecbf2b86a99464c8580ca0826e7a1f29a0"
+  },
+  {
+    "schema": "knitweb.control.adapter.numerai/v1",
+    "kind": "submission_status",
+    "model_id": "example-model",
+    "round": 1120,
+    "state": "validated",
+    "updated_at": "2026-12-17T14:00:00Z",
+    "submitted_at": "2026-12-17T13:30:00Z",
+    "file_sha256": "fe51d89ef7a0b807c02181ef881f68a84eda0cfe6e18bc1ba45097f52cc0da24"
+  },
+  {
+    "schema": "knitweb.control.adapter.numerai/v1",
+    "kind": "model_metrics",
+    "model_id": "example-model",
+    "round": 1100,
+    "as_of": "2026-12-10T18:00:00Z",
+    "metrics": [
+      {
+        "name": "corr",
+        "value": 0.0213
+      },
+      {
+        "name": "mmc",
+        "value": 0.0041
+      },
+      {
+        "name": "fnc",
+        "value": 0.0102
+      }
+    ],
+    "report": {
+      "uri": "https://reports.example.org/example-model/1100.json",
+      "sha": "b4308ddcfe7b6c8f0b5a6b71e1c5d64ea634153a4db0448c4b99f70290bd8a94"
+    }
+  }
+]
