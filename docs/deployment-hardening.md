@@ -8,11 +8,19 @@ answers the acceptance criteria of #14.
 
 - `compose.yaml` and `Dockerfile` deploy the control plane itself with the defaults in
   section 6. CI builds and starts that stack, then runs the checks below against it.
-- The Paperclip Compose file named in #14 (Neo4j, Kafka, ZooKeeper, Redis) lives outside
-  this repository and has not been promoted. The local remediation reported in #14
-  (`custom-paperclip` commit `f6a93e8`) is in no reviewed repository and could not be
-  verified, so nothing here relies on it. That file must meet sections 1-5 before it is
-  merged here.
+- `custom-paperclip/docker-compose.yml` now holds the promoted Paperclip data services
+  (Neo4j, Kafka, Redis). Neither the file named in #14 nor the `custom-paperclip` commit
+  `f6a93e8` it reported exists in any repository or local checkout we could reach, so this
+  is a fresh file meeting sections 1-5, not a copy of that one. CI builds and starts it in
+  the `paperclip-compose` job and runs the paired checks in section 5 against it.
+- Kafka in that file runs in KRaft mode: there is no ZooKeeper service to harden, so the
+  ZooKeeper row in section 4 is retained only for reference, in case a deployment elsewhere
+  still runs it. Apache Kafka 4.0 dropped ZooKeeper support, matching the preference this
+  section already stated.
+- The Kafka and Redis authentication in that file is the local, single-host profile from
+  section 4 (SASL/PLAIN over `SASL_PLAINTEXT`, `requirepass`): no unauthenticated listener,
+  but no TLS and no SASL/SCRAM-SHA-512. Section 4 remains the requirement for any link that
+  leaves a single host; wiring it is out of scope for the promotion itself.
 
 ## 1. Pinned images
 
@@ -102,18 +110,21 @@ with a wrong one, and 401 (or 429 once rate-limited) for a webhook with no signa
 wrong one. It exits non-zero on any failure. `src/test/smoke.test.ts` runs it in CI against
 a live server, against an open server it must fail on, and with an untrusted `Host`.
 
-Data services, from inside the internal network (`docker compose exec <service> ...`);
-each command must fail:
+Data services, from inside the internal network (`docker compose exec <service> ...`).
+Each command without credentials must fail, illustrated here and proved for real, paired
+with the same command using a correct credential, by `custom-paperclip/scripts/smoke-paperclip.sh`:
 
 | Service | Command without credentials | Expected |
 |---|---|---|
-| Neo4j | `curl -s -o /dev/null -w '%{http_code}' -X POST http://neo4j:7474/db/neo4j/tx/commit -H 'Content-Type: application/json' -d '{"statements":[]}'` | `401` |
+| Neo4j | `cypher-shell -u neo4j -p '' 'RETURN 1'` (or any wrong password) | an authentication error |
 | Redis | `redis-cli -h redis PING` | `NOAUTH` error |
-| Kafka | `kafka-topics --bootstrap-server kafka:9092 --list` without `--command-config` | fails: disconnected or authentication error, no topic list |
+| Kafka | `kafka-topics.sh --bootstrap-server kafka:9092 --list` without `--command-config` | fails: disconnected or authentication error, no topic list |
 | ZooKeeper (if kept) | `zookeeper-shell zookeeper:2181 ls /` | authentication failure |
 
-Once the Paperclip Compose file is promoted here, these checks belong in a script next to
-it, run against the started stack in CI.
+A probe that "fails" only because the service never started would be a false pass, so each
+negative probe above is paired with the same command using the right credential, which must
+succeed. The `paperclip-compose` CI job starts `custom-paperclip/docker-compose.yml`,
+waits for its healthchecks, then runs that script.
 
 ## 6. Control-plane Compose defaults
 
