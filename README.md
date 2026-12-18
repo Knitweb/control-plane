@@ -62,7 +62,7 @@ BACKLOG_REPOS=<public owner/name,...> GITHUB_TOKEN=<read-only token> node dist/b
 
 ## Adapter contracts
 
-`docs/adapter-contracts.md` defines the contracts for the agent runner, Molgang (read-only), Numerai (read-only) and knowledge systems.
+`docs/adapter-contracts.md` defines the contracts for the agent runner, Molgang (read-only), Numerai (read-only), knowledge, and Pulse (read-only; also covers Lens and Monitor, see `docs/control_plane/ADAPTERS.md`) systems.
 
 - **Contents.** Each contract has:
   - TypeScript types in `src/adapters/`;

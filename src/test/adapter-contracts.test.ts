@@ -4,10 +4,12 @@ import { InMemoryAgentRunner } from '../adapters/agent.js'
 import { InMemoryKnowledge } from '../adapters/knowledge.js'
 import { InMemoryMolgang, type EngineManifest, type EngineManifestList } from '../adapters/molgang.js'
 import { InMemoryNumerai, type ModelMetrics, type SubmissionStatus } from '../adapters/numerai.js'
+import { InMemoryPulse } from '../adapters/pulse.js'
 import { runAgentRunnerContract } from './contracts/agent.js'
 import { runKnowledgeContract } from './contracts/knowledge.js'
 import { runMolgangContract } from './contracts/molgang.js'
 import { runNumeraiContract } from './contracts/numerai.js'
+import { runPulseContract } from './contracts/pulse.js'
 import { repoRoot } from './contracts/schemas.js'
 
 async function sample<T>(name: string): Promise<T[]> {
@@ -71,4 +73,21 @@ runNumeraiContract('in-memory Numerai', () => {
 runKnowledgeContract('in-memory knowledge store', () => {
   const store = new InMemoryKnowledge()
   return { store, injectFailure: (code) => store.failNext(code) }
+})
+
+runPulseContract('in-memory Pulse', () => {
+  const reader = new InMemoryPulse()
+  reader.addNode('example-node', 'molgang')
+  reader.setActor('example-node', 'alice', 'pls1qexampleaddress000000000000000000000', 4200)
+  reader.setLens('example-node', (query) => ({ matched_cids: query.length > 0 ? ['bafyreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy'] : [] }))
+  return {
+    reader,
+    known: { nodeId: 'example-node', actorId: 'alice' },
+    clearLens: () => reader.setLens('example-node', undefined),
+    breakLens: () =>
+      reader.setLens('example-node', () => {
+        throw new Error('connect ECONNREFUSED 10.0.0.9:9443 token=hunter2')
+      }),
+    injectFailure: (code) => reader.failNext(code),
+  }
 })

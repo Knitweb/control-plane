@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:knitweb:control:adapter:pulse:v1",
+  "title": "Pulse adapter contract v1 (read-only)",
+  "description": "A Knitweb/pulse node's App gateway responses as the control plane consumes them: liveness, an actor's PLS balance, and a Lens interpretation result.",
+  "type": "object",
+  "required": [
+    "schema",
+    "kind"
+  ],
+  "properties": {
+    "schema": {
+      "const": "knitweb.control.adapter.pulse/v1"
+    },
+    "kind": {
+      "enum": [
+        "node_health",
+        "actor_balance",
+        "interpretation"
+      ]
+    }
+  },
+  "discriminator": {
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/node_health"
+    },
+    {
+      "$ref": "#/$defs/actor_balance"
+    },
+    {
+      "$ref": "#/$defs/interpretation"
+    }
+  ],
+  "$defs": {
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "node_health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "node_id",
+        "ok",
+        "app"
+      ],
+      "properties": {
+        "schema": {
+          "const": "knitweb.control.adapter.pulse/v1"
+        },
+        "kind": {
+          "const": "node_health"
+        },
+        "node_id": {
+          "$ref": "#/$defs/node_id"
+        },
+        "ok": {
+          "const": true
+        },
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "actor_balance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "node_id",
+        "id",
+        "address",
+        "pulses"
+      ],
+      "properties": {
+        "schema": {
+          "const": "knitweb.control.adapter.pulse/v1"
+        },
+        "kind": {
+          "const": "actor_balance"
+        },
+        "node_id": {
+          "$ref": "#/$defs/node_id"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "pulses": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "kind",
+        "node_id",
+        "query",
+        "result"
+      ],
+      "properties": {
+        "schema": {
+          "const": "knitweb.control.adapter.pulse/v1"
+        },
+        "kind": {
+          "const": "interpretation"
+        },
+        "node_id": {
+          "$ref": "#/$defs/node_id"
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "result": {}
+      }
+    }
+  }
+}

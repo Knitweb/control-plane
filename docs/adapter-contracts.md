@@ -1,6 +1,6 @@
 # Adapter contracts
 
-The control plane reads four kinds of external systems through adapters. This page lists the
+The control plane reads five kinds of external systems through adapters. This page lists the
 contracts those adapters implement and the rules for changing them.
 
 Status: this page covers contracts, in-memory fakes and contract tests. There is no real adapter yet, and the service does not call any adapter.
@@ -13,6 +13,7 @@ Status: this page covers contracts, in-memory fakes and contract tests. There is
 | Molgang | `knitweb.control.adapter.molgang/v1` | `schemas/adapters/molgang.v1.schema.json` | `src/adapters/molgang.ts` (`InMemoryMolgang`) | `engine_manifest`, `engine_manifest_list` | read-only |
 | Numerai | `knitweb.control.adapter.numerai/v1` | `schemas/adapters/numerai.v1.schema.json` | `src/adapters/numerai.ts` (`InMemoryNumerai`) | `submission_status`, `model_metrics` | read-only |
 | Knowledge | `knitweb.control.adapter.knowledge/v1` | `schemas/adapters/knowledge.v1.schema.json` | `src/adapters/knowledge.ts` (`InMemoryKnowledge`) | `fact_query`, `fact_query_result`, `knowledge_entry`, `assert_request`, `assert_receipt` | read: `query`; write: `assert` |
+| Pulse | `knitweb.control.adapter.pulse/v1` | `schemas/adapters/pulse.v1.schema.json` | `src/adapters/pulse.ts` (`InMemoryPulse`) | `node_health`, `actor_balance`, `interpretation` | read-only |
 
 - **Envelope.** The events these adapters produce use the existing envelope, `knitweb.control.event/v1` (`schemas/control-event.v1.schema.json`). GitHub webhook events validate against that schema too.
 - **Message format.** Every wire message carries `schema` (the versioned id) and `kind` (the message type).
@@ -67,6 +68,18 @@ Each contract is written as a TypeScript reader interface (and, where there is o
 - **Query.** `query` filters on `class`, `cid`, and for facts on `subject` and `predicate`. It returns at most `limit` entries (1 to 100), sorted by CID, with `truncated` set when more matched.
 - **Assert.** `assert` returns the record's CID, with `created: false` when the record was already known.
 
+### Pulse (read-only)
+
+- **Scope.** The contract covers only what the control plane consumes from a Knitweb/pulse node's App gateway, its one documented HTTP/JSON interface (Knitweb/pulse `docs/API.md`, `spec/openapi/pulse-node-v1.yaml`): liveness, an actor's PLS balance, and a Lens interpretation result.
+  - This is also the data behind Pulse/Lens/Monitor as a whole: `GET /` and `GET /balance` are exactly what `knitweb-monitor`'s "Nodes" panel polls for liveness and PLS balance (Knitweb/monitor README), and `POST /interpret` is the Lens delegation seam (Knitweb/pulse `docs/LENS_INTERPRET_ENDPOINT.md`).
+- **Node health.** `nodeHealth` reports the gateway's `GET /` (`GatewayHealth`: always `ok: true` while the gateway answers). Throws `unavailable` when the node cannot be reached.
+- **Actor balance.** `actorBalance` reports the gateway's `GET /balance?id=` (`GatewayActor`: `id`, `address`, `pulses`). Throws `unauthorized` when the gateway's token is refused.
+- **Interpretation.** `interpret` delegates a query to the node's Lens through `POST /interpret` (`GatewayInterpret`). It throws:
+  - `not_ready` for the gateway's `501` (no Lens registered on the node yet);
+  - `unavailable` for the gateway's `502` (the Lens raised; its own error text is never surfaced, matching the gateway's own contract).
+- **Parsers, not just typed objects.** `parseGatewayHealth`, `parseGatewayActor` and `parseGatewayInterpret` in `src/adapters/pulse.ts` turn an untyped gateway JSON body into a contract message, or throw the mapping above. `InMemoryPulse` builds the gateway's own body shape and calls these same parsers, so a real, HTTP-backed adapter differs only in where the JSON body comes from (`fetch(...).then(r => r.json())`), not in how it is read. `src/test/pulse-gateway-fixture.test.ts` runs the parsers against `src/test/fixtures/pulse-gateway.json`, recorded from Knitweb/pulse's own `docs/LENS_INTERPRET_ENDPOINT.md` examples (commit noted in the fixture's `source` field) rather than built by this adapter.
+- **No changes to Pulse, Lens or Monitor.** Their own development is not changed by this contract. The adapter never reads a node's daemon wire protocol, its ledger files, or Monitor's own source.
+
 ## Events
 
 `observe(info, operation, subject, call, describe, { validate })` in `src/adapters/contract.ts` runs one adapter call and returns its events. It never throws.
@@ -86,6 +99,9 @@ On success, each wire message becomes one event per item. Every event has:
 | `submission_status` | `numerai.submission.updated` | `numerai.model_round` / `model/round/N` | `numerai:<model>:<round>:submission:<state>:<updated_at>` | — |
 | `model_metrics` | `numerai.metrics.updated` | `numerai.model_round` / `model/round/N` | `numerai:<model>:<round>:metrics:<report sha>` | the report URI and SHA-256 |
 | `fact_query_result` (one event per entry), `assert_receipt` | `knowledge.record.observed` | `knowledge.<class>` / CID | `knowledge:<cid>` | `cid:<cid>`; for a fact, also its source |
+| `node_health` | `pulse.node.updated` | `pulse.node` / node id | `pulse:<node>:health:<ok>:<app>` | — |
+| `actor_balance` | `pulse.balance.updated` | `pulse.actor` / `node/actor` | `pulse:<node>:balance:<actor>:<address>:<pulses>` | — |
+| `interpretation` | `pulse.interpretation.recorded` | `pulse.interpretation` / `node/query-hash` | `pulse:<node>:interpret:<query-hash>:<result-hash>` | — |
 
 ## Failures
 
@@ -99,7 +115,7 @@ An adapter signals failure by throwing `AdapterError(code)`. `observe` turns tha
 | `unauthorized` | `blocked` | credentials are refused |
 | `invalid_request` | `blocked` | the request breaks the contract, for example a float in a knowledge record |
 | `invalid_response` | `blocked` | the response fails the contract schema (`validate`), or cannot be turned into events |
-| `not_found` | `blocked` | an unknown task, engine version, model or record |
+| `not_found` | `blocked` | an unknown task, engine version, model, record or node |
 
 The event keeps only the `AdapterError` message, capped at 200 characters. Text from any other exception is not copied, because it can carry hosts or credentials.
 
@@ -126,7 +142,7 @@ The event keeps only the `AdapterError` message, capped at 200 characters. Text 
 ## Adding a real adapter
 
 1. **Implement.** Implement the reader interface of the contract (and the write interface only if it is needed), backed by the system's published interface.
-2. **Run the contract suite.** Call `runAgentRunnerContract`, `runMolgangContract`, `runNumeraiContract` or `runKnowledgeContract` from `src/test/contracts/`, with a harness for the real adapter.
+2. **Run the contract suite.** Call `runAgentRunnerContract`, `runMolgangContract`, `runNumeraiContract`, `runKnowledgeContract` or `runPulseContract` from `src/test/contracts/`, with a harness for the real adapter.
    - Hooks the harness cannot provide, such as settling a task or injecting a failure, make their tests skip instead of pass.
    - Tests never call live services in CI. A real-adapter suite runs against a recorded fixture or a local instance.
 3. **Add samples.** Add sample payloads from the real system to `schemas/examples/` (no secrets or personal data), and check them with `npm run contracts:check`.
