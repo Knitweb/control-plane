@@ -155,11 +155,23 @@ const singleRef = new RegExp(
   'gi',
 )
 
+/** Drops HTML comments; an unclosed comment hides the rest of the text, as it does on GitHub. */
+function withoutComments(text: string): string {
+  let out = ''
+  let index = 0
+  for (;;) {
+    const start = text.indexOf('<!--', index)
+    if (start < 0) return out + text.slice(index)
+    out += `${text.slice(index, start)} `
+    const end = text.indexOf('-->', start + 4)
+    if (end < 0) return out
+    index = end + 3
+  }
+}
+
 /** Removes text that must not produce references: code, HTML comments and quoted replies. */
 export function stripNonProse(body: string): string {
-  return body
-    .replace(/^(```|~~~)[^\n]*\n[\s\S]*?(?:^\1[^\n]*$|(?![\s\S]))/gm, '')
-    .replace(/<!--[\s\S]*?-->/g, '')
+  return withoutComments(body.replace(/^(```|~~~)[^\n]*\n[\s\S]*?(?:^\1[^\n]*$|(?![\s\S]))/gm, ''))
     .replace(/`[^`\n]*`/g, '')
     .replace(/^\s*>.*$/gm, '')
     .replace(/\[([^\]\n]*)\]\(([^)\s]+)\)/g, '$2')
@@ -465,6 +477,7 @@ export function cell(text: string): string {
   return text
     .replace(/[\r\n]+/g, ' ')
     .replace(/&/g, '&amp;')
+    .replace(/\\/g, '\\\\')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/\|/g, '\\|')

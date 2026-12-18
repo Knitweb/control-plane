@@ -60,7 +60,7 @@ test('references: keywords, lists, cross-repo forms and URLs are normalized to o
 })
 
 test('references in code, inline code, quotes and HTML comments are ignored', () => {
-  const body = ['```', 'depends on #1', '```', 'Use `blocked by #2` to declare it.', '> Fixes #3', '<!-- Part of #4 -->', 'prefix#5 fixture #6'].join('\n')
+  const body = ['```', 'depends on #1', '```', 'Use `blocked by #2` to declare it.', '> Fixes #3', '<!-- Part of #4 -->', 'prefix#5 fixture #6', '<!-- unclosed comment, Fixes #8'].join('\n')
   assert.deepEqual(extractReferences('o/r', body), [])
 })
 
@@ -168,6 +168,8 @@ test('the committed sample is exactly what the fixture produces', async () => {
 
 test('untrusted titles are escaped in the Markdown view', () => {
   assert.equal(cell('a | b <script> @someone\nnext'), 'a \\| b &lt;script&gt; @&#8203;someone next')
+  // A backslash before a pipe must not unescape it and split the table cell.
+  assert.equal(cell('x \\| y'), 'x \\\\\\| y')
   const item: RawItem = {
     repo: 'o/r',
     number: 1,
