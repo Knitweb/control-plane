@@ -75,10 +75,13 @@ if [[ "${1:-}" == "--running" ]]; then
   uid="$(docker compose exec -T control-plane id -u)"
   if [[ "$uid" != 0 ]]; then pass "process runs as uid $uid"; else fail "process runs as root"; fi
 
-  if docker compose exec -T control-plane sh -c 'echo x > /app/probe' 2>/dev/null; then
+  # /home/node belongs to the process user, so only a read-only root can refuse this write.
+  if probe="$(docker compose exec -T control-plane sh -c 'echo x > /home/node/probe' 2>&1)"; then
     fail "root filesystem is writable"
-  else
+  elif grep -q 'Read-only file system' <<<"$probe"; then
     pass "root filesystem is read-only"
+  else
+    fail "write probe failed for another reason: $probe"
   fi
 
   # A signed delivery must reach the outbox on the volume.
